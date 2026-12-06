@@ -1,4 +1,4 @@
-﻿// This implementation is based on the C implementation available at:
+// This implementation is based on the C implementation available at:
 // https://ai.stanford.edu/~rubner/emd/default.htm
 
 using System;
@@ -54,7 +54,7 @@ namespace EmdFlat
         private double[][] Delta;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="Emd"/>.
+        /// Initializes a new instance of the <see cref="Emd"/> class.
         /// </summary>
         /// <param name="maxSigSize1">
         /// The maximum size of the first signature.
@@ -93,31 +93,35 @@ namespace EmdFlat
         }
 
         /// <summary>
-        /// Computes the Earth Mover's Distance between two signatures using the given distance function.
+        /// Computes the Earth Mover's Distance between two signatures using the specified distance function.
         /// </summary>
         /// <typeparam name="feature_t">
         /// The type of the features in the signatures.
         /// </typeparam>
         /// <param name="Signature1">
-        /// Pointers to the two signatures that their distance we want to compute.
+        /// The first signature.
         /// </param>
         /// <param name="Signature2">
-        /// Pointers to the two signatures that their distance we want to compute.
+        /// The second signature.
         /// </param>
         /// <param name="Dist">
-        /// Pointer to the ground distance function.
-        /// i.e. the function that computes the distance between two features.
+        /// The ground distance function that computes the distance between two features.
         /// </param>
         /// <param name="Flow">
-        /// Pointer to a vector of flow_t (defined in emd.h) where the resulting flow will be stored.
-        /// Flow must have n1+n2-1 elements, where n1 and n2 are the sizes of the two signatures respectively.
-        /// If NULL, the flow is not returned.
+        /// A pointer to a buffer of <see cref="flow_t"/> where the resulting flow will be stored.
+        /// The buffer must have at least <c>Signature1.n + Signature2.n - 1</c> elements.
+        /// If <see langword="null"/>, the flow is not returned.
         /// </param>
         /// <param name="FlowSize">
-        /// In case Flow is not NULL, FlowSize should point to a integer where the number of flow elements (always less or equal to n1+n2-1) will be written.
+        /// When <paramref name="Flow"/> is not <see langword="null"/>, a pointer to an integer where the number of flow elements
+        /// (at most <c>Signature1.n + Signature2.n - 1</c>) will be written.
         /// </param>
-        /// <returns></returns>
-        /// <exception cref="EmdFlatException"></exception>
+        /// <returns>
+        /// The computed Earth Mover's Distance.
+        /// </returns>
+        /// <exception cref="EmdFlatException">
+        /// Failed to compute the Earth Mover's Distance.
+        /// </exception>
         public double emd<feature_t>(
             signature_t<feature_t> Signature1, signature_t<feature_t> Signature2,
             Func<feature_t, feature_t, double> Dist,
@@ -201,7 +205,7 @@ namespace EmdFlat
 
                 if (_n1 > maxSigSize1 || _n2 > maxSigSize2)
                 {
-                    throw new EmdFlatException("Signature size is too large.");
+                    throw new EmdFlatException($"The signature sizes exceed the configured limits ('{maxSigSize1}' and '{maxSigSize2}'), but were '{_n1}' and '{_n2}'.");
                 }
 
                 /* COMPUTE THE DISTANCE MATRIX */
@@ -375,7 +379,7 @@ namespace EmdFlat
                 }
                 if (!found)
                 {
-                    throw new EmdFlatException("Unexpected error in findBasicVariables.");
+                    throw new EmdFlatException("An unexpected error occurred while finding basic variables.");
                 }
             }
         }
@@ -402,7 +406,7 @@ namespace EmdFlat
 
             if (deltaMin == INFINITY)
             {
-                throw new EmdFlatException("Unexpected error in isOptimal.");
+                throw new EmdFlatException("An unexpected error occurred while checking optimality.");
             }
 
             _EnterX->i = minI;
@@ -557,7 +561,7 @@ namespace EmdFlat
 
                 if (CurX == Loop)
                 {
-                    throw new EmdFlatException("Unexpected error in findLoop.");
+                    throw new EmdFlatException("An unexpected error occurred while finding a loop.");
                 }
 
                 return steps;

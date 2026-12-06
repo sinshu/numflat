@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace EmdFlat
 {
@@ -8,17 +8,17 @@ namespace EmdFlat
     public struct flow_t
     {
         /// <summary>
-        /// Feature number in signature 1.
+        /// The index of the feature in the first signature.
         /// </summary>
         public int from;
 
         /// <summary>
-        /// Feature number in signature 2.
+        /// The index of the feature in the second signature.
         /// </summary>
         public int to;
 
         /// <summary>
-        /// Amount of flow from "from" to "to".
+        /// The amount of flow from <see cref="from"/> to <see cref="to"/>.
         /// </summary>
         public double amount;
     }
