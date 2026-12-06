@@ -11,7 +11,7 @@ namespace NumFlat
         private readonly Mat<double> l;
 
         /// <summary>
-        /// Decomposes the matrix using Cholesky decomposition.
+        /// Initializes a new instance of the <see cref="CholeskyDecompositionDouble"/> class by decomposing the specified matrix using Cholesky decomposition.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.
@@ -140,7 +140,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The matrix L.
+        /// Gets the matrix L.
         /// </summary>
         public ref readonly Mat<double> L => ref l;
     }

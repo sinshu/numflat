@@ -22,7 +22,7 @@ namespace NumFlat
         /// Failed to compute the EVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -46,7 +46,7 @@ namespace NumFlat
         /// Failed to compute the EVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -70,8 +70,8 @@ namespace NumFlat
         /// Failed to compute the EVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
-        /// Note that this implementation does not verify whether the input matrix is symmetric.
+        /// The matrix to be decomposed must be Hermitian.
+        /// Note that this implementation does not verify whether the input matrix is Hermitian.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
         public static EigenValueDecompositionComplex Evd(in this Mat<Complex> a)
@@ -238,8 +238,8 @@ namespace NumFlat
         /// The matrix is ill-conditioned.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
-        /// Note that this implementation does not verify whether the input matrix is symmetric.
+        /// The matrix to be decomposed must be Hermitian positive definite.
+        /// Note that this implementation does not verify whether the input matrix is Hermitian.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
         public static CholeskyDecompositionComplex Cholesky(in this Mat<Complex> a)
@@ -385,9 +385,9 @@ namespace NumFlat
         /// Failed to compute the GEVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
-        /// Note that this implementation does not verify whether the input matrix is symmetric.
-        /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
+        /// Both input matrices must be symmetric, and the right-hand side matrix must be positive definite.
+        /// Note that this implementation does not verify whether the input matrices are symmetric.
+        /// Specifically, only the upper triangular parts of the input matrices are used, and the rest is ignored.
         /// </remarks>
         public static GeneralizedEigenValueDecompositionSingle Gevd(in this Mat<float> a, in Mat<float> b)
         {
@@ -413,9 +413,9 @@ namespace NumFlat
         /// Failed to compute the GEVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
-        /// Note that this implementation does not verify whether the input matrix is symmetric.
-        /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
+        /// Both input matrices must be symmetric, and the right-hand side matrix must be positive definite.
+        /// Note that this implementation does not verify whether the input matrices are symmetric.
+        /// Specifically, only the upper triangular parts of the input matrices are used, and the rest is ignored.
         /// </remarks>
         public static GeneralizedEigenValueDecompositionDouble Gevd(in this Mat<double> a, in Mat<double> b)
         {
@@ -441,9 +441,9 @@ namespace NumFlat
         /// Failed to compute the GEVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
-        /// Note that this implementation does not verify whether the input matrix is symmetric.
-        /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
+        /// Both input matrices must be Hermitian, and the right-hand side matrix must be positive definite.
+        /// Note that this implementation does not verify whether the input matrices are Hermitian.
+        /// Specifically, only the upper triangular parts of the input matrices are used, and the rest is ignored.
         /// </remarks>
         public static GeneralizedEigenValueDecompositionComplex Gevd(in this Mat<Complex> a, in Mat<Complex> b)
         {

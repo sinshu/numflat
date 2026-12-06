@@ -43,7 +43,7 @@ namespace NumFlat
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         sum += w * x;
@@ -96,7 +96,7 @@ namespace NumFlat
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         xSum += w * x;
@@ -161,7 +161,7 @@ namespace NumFlat
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         var d = x - mean;
@@ -178,7 +178,7 @@ namespace NumFlat
                 var den = w1Sum - ddof * (w2Sum / w1Sum);
                 if (den <= 0)
                 {
-                    throw new ArgumentException("The sequence does not contain enough source vectors.");
+                    throw new ArgumentException("The sequence does not contain enough source values.");
                 }
 
                 return (mean, dSum / den);
@@ -302,7 +302,7 @@ namespace NumFlat
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         dSum += w * (x - xMean) * (y - yMean);
@@ -318,7 +318,7 @@ namespace NumFlat
                 var den = w1Sum - ddof * (w2Sum / w1Sum);
                 if (den <= 0)
                 {
-                    throw new ArgumentException("The sequence does not contain enough source vectors.");
+                    throw new ArgumentException("The sequence does not contain enough source values.");
                 }
 
                 return dSum / den;

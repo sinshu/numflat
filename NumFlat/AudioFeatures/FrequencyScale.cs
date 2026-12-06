@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 
 namespace NumFlat.AudioFeatures
 {
     /// <summary>
-    /// The frequency scale to be used.
+    /// Specifies the frequency scale to be used.
     /// </summary>
     public enum FrequencyScale
     {

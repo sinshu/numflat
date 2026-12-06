@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NumFlat.Distributions;
@@ -6,7 +6,7 @@ using NumFlat.Distributions;
 namespace NumFlat.Clustering
 {
     /// <summary>
-    /// Provides common functionality across classification methods.
+    /// Provides common functionality across clustering methods.
     /// </summary>
     public static class Clustering
     {
@@ -24,7 +24,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-means++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A k-means model computed from the source vectors.
@@ -62,7 +62,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-medoids++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A k-medoids model computed from the source features.
@@ -94,7 +94,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-means++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A GMM computed from the source vectors.
@@ -132,7 +132,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-means++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A GMM computed from the source vectors.
@@ -249,6 +249,9 @@ namespace NumFlat.Clustering
         /// <param name="minPoints">
         /// The minimum number of points required to form a cluster.
         /// </param>
+        /// <returns>
+        /// An array of cluster labels for each point, where -1 indicates noise and non-negative integers indicate cluster indices.
+        /// </returns>
         public static int[] DbScan(this IReadOnlyList<Vec<double>> xs, double eps, int minPoints)
         {
             ThrowHelper.ThrowIfNull(xs, nameof(xs));
@@ -260,12 +263,12 @@ namespace NumFlat.Clustering
 
             if (eps <= 0)
             {
-                throw new ArgumentException($"The neighborhood radius must be greater than zero, but was '{eps}'.", nameof(eps));
+                throw new ArgumentOutOfRangeException(nameof(eps), $"The neighborhood radius must be greater than zero, but was '{eps}'.");
             }
 
             if (minPoints <= 0)
             {
-                throw new ArgumentException($"The minimum number of points must be greater than zero, but was '{minPoints}'.", nameof(minPoints));
+                throw new ArgumentOutOfRangeException(nameof(minPoints), $"The minimum number of points must be greater than zero, but was '{minPoints}'.");
             }
 
             var result = new int[xs.Count];

@@ -57,7 +57,7 @@ namespace NumFlat
         private readonly double constant;
 
         /// <summary>
-        /// Creates a polynomial kernel.
+        /// Initializes a new instance of the <see cref="PolynomialKernel"/> class.
         /// </summary>
         /// <param name="degree">
         /// The degree of the polynomial.
@@ -69,7 +69,7 @@ namespace NumFlat
         {
             if (degree <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(degree), "The degree must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(degree), $"The degree must be greater than zero, but was '{degree}'.");
             }
 
             this.degree = degree;
@@ -107,7 +107,7 @@ namespace NumFlat
         private readonly double gamma;
 
         /// <summary>
-        /// Creates a Gaussian radial basis function (RBF) kernel.
+        /// Initializes a new instance of the <see cref="GaussianKernel"/> class.
         /// </summary>
         /// <param name="gamma">
         /// The gamma parameter of the kernel.
@@ -116,7 +116,7 @@ namespace NumFlat
         {
             if (gamma <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(gamma), "The gamma parameter must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(gamma), $"The gamma parameter must be greater than zero, but was '{gamma}'.");
             }
 
             this.gamma = gamma;
@@ -157,7 +157,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Creates a polynomial kernel.
+        /// Initializes a new instance of the <see cref="PolynomialKernel"/> class.
         /// </summary>
         /// <param name="degree">
         /// The degree of the polynomial.
@@ -174,7 +174,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Creates a Gaussian radial basis function (RBF) kernel.
+        /// Initializes a new instance of the <see cref="GaussianKernel"/> class.
         /// </summary>
         /// <param name="gamma">
         /// The gamma parameter of the kernel.

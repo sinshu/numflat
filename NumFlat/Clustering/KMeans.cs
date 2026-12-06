@@ -13,7 +13,7 @@ namespace NumFlat.Clustering
         private readonly Vec<double>[] centroids;
 
         /// <summary>
-        /// Creates a k-means model from fitted centroids.
+        /// Initializes a new instance of the <see cref="KMeans"/> class from fitted centroids.
         /// </summary>
         /// <param name="centroids">
         /// The fitted centroids.
@@ -48,7 +48,7 @@ namespace NumFlat.Clustering
         }
 
         /// <summary>
-        /// Clusters the feature vectors using the k-means algorithm.
+        /// Initializes a new instance of the <see cref="KMeans"/> class by clustering the feature vectors using the k-means algorithm.
         /// </summary>
         /// <param name="xs">
         /// The source feature vectors.
@@ -61,7 +61,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-means++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <exception cref="FittingFailureException">
         /// Failed to fit the model.

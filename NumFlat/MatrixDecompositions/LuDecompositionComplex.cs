@@ -15,7 +15,7 @@ namespace NumFlat
         private readonly int pivotSign;
 
         /// <summary>
-        /// Decomposes the matrix using LU decomposition.
+        /// Initializes a new instance of the <see cref="LuDecompositionComplex"/> class by decomposing the specified matrix using LU decomposition.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.
@@ -66,27 +66,27 @@ namespace NumFlat
 
             if (l.RowCount != a.RowCount)
             {
-                throw new ArgumentException("'l.RowCount' must match 'a.RowCount'.");
+                throw new ArgumentException($"The row count of 'l' must be '{a.RowCount}', but was '{l.RowCount}'.", nameof(l));
             }
 
             if (l.ColCount != min)
             {
-                throw new ArgumentException("'l.ColCount' must match 'min(a.RowCount, a.ColCount)'.");
+                throw new ArgumentException($"The column count of 'l' must be '{min}', but was '{l.ColCount}'.", nameof(l));
             }
 
             if (u.RowCount != min)
             {
-                throw new ArgumentException("'u.RowCount' must match 'min(a.RowCount, a.ColCount)'.");
+                throw new ArgumentException($"The row count of 'u' must be '{min}', but was '{u.RowCount}'.", nameof(u));
             }
 
             if (u.ColCount != a.ColCount)
             {
-                throw new ArgumentException("'u.ColCount' must match 'a.ColCount'.");
+                throw new ArgumentException($"The column count of 'u' must be '{a.ColCount}', but was '{u.ColCount}'.", nameof(u));
             }
 
             if (permutation.Length != a.RowCount)
             {
-                throw new ArgumentException("'permutation.Length' must match 'a.RowCount'.");
+                throw new ArgumentException($"The length of 'permutation' must be '{a.RowCount}', but was '{permutation.Length}'.", nameof(permutation));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -230,17 +230,17 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The matrix L.
+        /// Gets the matrix L.
         /// </summary>
         public ref readonly Mat<Complex> L => ref l;
 
         /// <summary>
-        /// The matrix U.
+        /// Gets the matrix U.
         /// </summary>
         public ref readonly Mat<Complex> U => ref u;
 
         /// <summary>
-        /// The permutation of rows.
+        /// Gets the permutation of rows.
         /// </summary>
         public ReadOnlySpan<int> Permutation => permutation;
     }

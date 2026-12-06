@@ -19,7 +19,7 @@ namespace NumFlat.Clustering
         }
 
         /// <summary>
-        /// Initializes a new Gaussian mixture model by the given Gaussian components.
+        /// Initializes a new instance of the <see cref="GaussianMixtureModel"/> class from the specified Gaussian components.
         /// </summary>
         /// <param name="components">
         /// The source Gaussian components.
@@ -50,7 +50,7 @@ namespace NumFlat.Clustering
         }
 
         /// <summary>
-        /// Clusters the feature vectors as a Gaussian mixture model (GMM) using the expectation-maximization (EM) algorithm.
+        /// Initializes a new instance of the <see cref="GaussianMixtureModel"/> class by clustering the feature vectors using the expectation-maximization (EM) algorithm.
         /// </summary>
         /// <param name="xs">
         /// The source feature vectors.
@@ -63,7 +63,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-means++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <exception cref="FittingFailureException">
         /// Failed to fit the model.
@@ -279,7 +279,7 @@ namespace NumFlat.Clustering
             private readonly Gaussian gaussian;
 
             /// <summary>
-            /// Initializes a new Gaussian component.
+            /// Initializes a new instance of the <see cref="Component"/> class.
             /// </summary>
             /// <param name="weight">
             /// The weight of the component.

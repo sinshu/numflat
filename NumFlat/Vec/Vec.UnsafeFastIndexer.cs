@@ -13,7 +13,7 @@ namespace NumFlat
             private readonly Span<T> memory;
 
             /// <summary>
-            /// Creates a new unsafe fast indexer.
+            /// Initializes a new instance of the <see cref="UnsafeFastIndexer"/> struct.
             /// </summary>
             /// <param name="source">
             /// The source vector.

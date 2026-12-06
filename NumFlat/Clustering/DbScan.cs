@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Buffers;
 using System.Collections;
 using System.Collections.Generic;
@@ -53,12 +53,12 @@ namespace NumFlat.Clustering
 
             if (eps <= 0)
             {
-                throw new ArgumentException($"The neighborhood radius must be greater than zero, but was '{eps}'.", nameof(eps));
+                throw new ArgumentOutOfRangeException(nameof(eps), $"The neighborhood radius must be greater than zero, but was '{eps}'.");
             }
 
             if (minPoints <= 0)
             {
-                throw new ArgumentException($"The minimum number of points must be greater than zero, but was '{minPoints}'.", nameof(minPoints));
+                throw new ArgumentOutOfRangeException(nameof(minPoints), $"The minimum number of points must be greater than zero, but was '{minPoints}'.");
             }
 
             if (destination.Length != points.Count)
@@ -206,7 +206,7 @@ namespace NumFlat.Clustering
 
             public IEnumerator<DbScanPoint<T>> GetEnumerator() => ((IEnumerable<DbScanPoint<T>>)points).GetEnumerator();
 
-            IEnumerator IEnumerable.GetEnumerator() => throw new NotImplementedException();
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
             public int Count => points.Length;
         }

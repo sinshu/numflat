@@ -13,7 +13,7 @@ namespace NumFlat.SignalProcessing
         private readonly int signalLength;
 
         /// <summary>
-        /// Creates a new instance of <see cref="StftInfo"/>.
+        /// Initializes a new instance of the <see cref="StftInfo"/> class.
         /// </summary>
         /// <param name="window">
         /// The window function.

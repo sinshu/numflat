@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 
@@ -59,7 +59,7 @@ namespace NumFlat
         /// The target vector to be subtracted.
         /// </param>
         /// <param name="x">
-        /// The vector to sbtract.
+        /// The vector to subtract.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -79,7 +79,7 @@ namespace NumFlat
         /// The target vector to be subtracted.
         /// </param>
         /// <param name="x">
-        /// The scalar to sbtract.
+        /// The scalar to subtract.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.

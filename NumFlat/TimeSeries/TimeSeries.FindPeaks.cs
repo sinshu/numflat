@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -66,7 +66,7 @@ namespace NumFlat.TimeSeries
         /// The input vector.
         /// </param>
         /// <param name="distance">
-        /// Required minimal horizontal distance (in samples) between neighbouring peaks.
+        /// Required minimal horizontal distance (in samples) between neighboring peaks.
         /// </param>
         /// <returns>
         /// An array of index-value pairs representing detected peaks.
@@ -77,7 +77,7 @@ namespace NumFlat.TimeSeries
 
             if (distance < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(distance), "The distance must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(distance), $"The distance must be greater than or equal to one, but was '{distance}'.");
             }
 
             var peaks = x.FindPeaks();
@@ -143,7 +143,7 @@ namespace NumFlat.TimeSeries
 
             if (prominence < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(prominence), "The prominence must be greater than or equal to zero.");
+                throw new ArgumentOutOfRangeException(nameof(prominence), $"The prominence must be greater than or equal to zero, but was '{prominence}'.");
             }
 
             var peaks = x.FindPeaks();

@@ -12,7 +12,7 @@ namespace NumFlat
         private readonly Mat<float> v;
 
         /// <summary>
-        /// Decomposes the matrix using GEVD.
+        /// Initializes a new instance of the <see cref="GeneralizedEigenValueDecompositionSingle"/> class by decomposing the specified matrices using GEVD.
         /// </summary>
         /// <param name="a">
         /// The source matrix A.
@@ -24,7 +24,7 @@ namespace NumFlat
         /// Failed to compute the GEVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -62,7 +62,7 @@ namespace NumFlat
         /// Failed to compute the GEVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -77,7 +77,7 @@ namespace NumFlat
 
             if (d.Count != a.RowCount)
             {
-                throw new ArgumentException("'d.Count' must match 'a.RowCount'.");
+                throw new ArgumentException($"The length of 'd' must be '{a.RowCount}', but was '{d.Count}'.", nameof(d));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(b);
@@ -104,12 +104,12 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The diagonal elements of the matrix D.
+        /// Gets the diagonal elements of the matrix D.
         /// </summary>
         public ref readonly Vec<float> D => ref d;
 
         /// <summary>
-        /// The matrix V.
+        /// Gets the matrix V.
         /// </summary>
         public ref readonly Mat<float> V => ref v;
     }

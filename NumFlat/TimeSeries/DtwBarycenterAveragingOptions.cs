@@ -11,7 +11,7 @@ namespace NumFlat.TimeSeries
         private double tolerance;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="DtwBarycenterAveragingOptions"/> with default parameters.
+        /// Initializes a new instance of the <see cref="DtwBarycenterAveragingOptions"/> class with default parameters.
         /// </summary>
         public DtwBarycenterAveragingOptions()
         {
@@ -30,7 +30,7 @@ namespace NumFlat.TimeSeries
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The maximum number of iterations must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The maximum number of iterations must be greater than zero, but was '{value}'.");
                 }
 
                 maxIterations = value;
@@ -48,7 +48,7 @@ namespace NumFlat.TimeSeries
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The tolerance value must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The tolerance value must be greater than zero, but was '{value}'.");
                 }
 
                 tolerance = value;

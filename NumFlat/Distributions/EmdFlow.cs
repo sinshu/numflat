@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace NumFlat.Distributions
 {
@@ -18,9 +18,7 @@ namespace NumFlat.Distributions
             this.amount = amount;
         }
 
-        /// <summary>
         /// <inheritdoc/>
-        /// </summary>
         public override string ToString()
         {
             return $"({from}, {to}, {amount})";

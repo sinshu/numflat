@@ -16,7 +16,7 @@ namespace NumFlat.TimeSeries
         /// </param>
         /// <param name="options">
         /// Specifies options for DTW barycenter averaging.
-        /// If null, default options are used.
+        /// If <see langword="null"/>, default options are used.
         /// </param>
         /// <returns>
         /// The computed barycenter sequence.

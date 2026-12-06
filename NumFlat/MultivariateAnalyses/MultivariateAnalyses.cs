@@ -135,7 +135,7 @@ namespace NumFlat.MultivariateAnalyses
         /// </param>
         /// <param name="random">
         /// A random number generator for initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A new instance of <see cref="IndependentComponentAnalysis"/>.
@@ -158,11 +158,11 @@ namespace NumFlat.MultivariateAnalyses
         /// The number of basis vectors to be estimated.
         /// </param>
         /// <param name="options">
-        /// The nonnegative matrix factorization options.
+        /// The non-negative matrix factorization options.
         /// </param>
         /// <param name="random">
         /// A random number generator for the initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// A new instance of <see cref="NonnegativeMatrixFactorization"/>.

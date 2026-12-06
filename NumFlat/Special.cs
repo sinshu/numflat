@@ -92,12 +92,12 @@ namespace NumFlat
         {
             if (x < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(x), "The value must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(x), $"The value must be greater than or equal to one, but was '{x}'.");
             }
 
             if (y < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(y), "The value must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(y), $"The value must be greater than or equal to one, but was '{y}'.");
             }
 
             while (y != 0)
@@ -253,7 +253,7 @@ namespace NumFlat
 
             if (length <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(length), "The number of elements must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(length), $"The number of elements must be greater than zero, but was '{length}'.");
             }
 
             return new UnmanagedMemoryManager<T>(pointer, length).Memory;
@@ -283,7 +283,7 @@ namespace NumFlat
 
             if (length <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(length), "The number of elements must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(length), $"The number of elements must be greater than zero, but was '{length}'.");
             }
 
             return new UnmanagedMemoryManager<T>((T*)pointer, length).Memory;

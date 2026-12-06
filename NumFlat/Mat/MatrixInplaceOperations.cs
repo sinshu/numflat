@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 
 namespace NumFlat
@@ -58,7 +58,7 @@ namespace NumFlat
         /// The target matrix to be subtracted.
         /// </param>
         /// <param name="x">
-        /// The matrix to sbtract.
+        /// The matrix to subtract.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -78,7 +78,7 @@ namespace NumFlat
         /// The target matrix to be subtracted.
         /// </param>
         /// <param name="x">
-        /// The scalar to sbtract.
+        /// The scalar to subtract.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.

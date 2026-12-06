@@ -12,7 +12,7 @@ namespace NumFlat.Clustering
         private double tolerance;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="KMeansOptions"/> with default parameters.
+        /// Initializes a new instance of the <see cref="KMeansOptions"/> class with default parameters.
         /// </summary>
         public KMeansOptions()
         {
@@ -32,7 +32,7 @@ namespace NumFlat.Clustering
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The number of attempts must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The number of attempts must be greater than zero, but was '{value}'.");
                 }
 
                 tryCount = value;
@@ -50,7 +50,7 @@ namespace NumFlat.Clustering
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The maximum number of iterations must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The maximum number of iterations must be greater than zero, but was '{value}'.");
                 }
 
                 maxIterations = value;
@@ -68,7 +68,7 @@ namespace NumFlat.Clustering
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The tolerance value must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The tolerance value must be greater than zero, but was '{value}'.");
                 }
 
                 tolerance = value;

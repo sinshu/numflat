@@ -26,7 +26,7 @@ namespace NumFlat
             {
                 if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                 {
-                    throw new ArgumentException("All source matrices must have the same dimensions as the destination.");
+                    throw new ArgumentException("All source matrices must have the same dimensions as the destination.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -54,7 +54,7 @@ namespace NumFlat
                 {
                     if (x.RowCount == 0 || x.ColCount == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty matrices.");
+                        throw new ArgumentException("The sequence cannot contain empty matrices.", nameof(xs));
                     }
 
                     destination = new Mat<Complex>(x.RowCount, x.ColCount);
@@ -62,7 +62,7 @@ namespace NumFlat
 
                 if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                 {
-                    throw new ArgumentException("All matrices must have the same dimensions.");
+                    throw new ArgumentException("All matrices must have the same dimensions.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -70,7 +70,7 @@ namespace NumFlat
 
             if (destination.RowCount == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one matrix.");
+                throw new ArgumentException("The sequence must contain at least one matrix.", nameof(xs));
             }
 
             return destination;
@@ -115,7 +115,7 @@ namespace NumFlat
 
                         if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                         {
-                            throw new ArgumentException("All source matrices must have the same dimensions as the destination.");
+                            throw new ArgumentException("All source matrices must have the same dimensions as the destination.", nameof(xs));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -169,7 +169,7 @@ namespace NumFlat
                         {
                             if (x.RowCount == 0 || x.ColCount == 0)
                             {
-                                throw new ArgumentException("The sequence cannot contain empty matrices.");
+                                throw new ArgumentException("The sequence cannot contain empty matrices.", nameof(xs));
                             }
 
                             destination = new Mat<Complex>(x.RowCount, x.ColCount);
@@ -177,7 +177,7 @@ namespace NumFlat
 
                         if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                         {
-                            throw new ArgumentException("All matrices must have the same dimensions.");
+                            throw new ArgumentException("All matrices must have the same dimensions.", nameof(xs));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -192,7 +192,7 @@ namespace NumFlat
 
             if (destination.RowCount == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one matrix.");
+                throw new ArgumentException("The sequence must contain at least one matrix.", nameof(xs));
             }
 
             return destination;

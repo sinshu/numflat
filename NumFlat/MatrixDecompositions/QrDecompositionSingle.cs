@@ -13,7 +13,7 @@ namespace NumFlat
         private readonly Mat<float> r;
 
         /// <summary>
-        /// Decomposes the matrix using QR decomposition.
+        /// Initializes a new instance of the <see cref="QrDecompositionSingle"/> class by decomposing the specified matrix using QR decomposition.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.
@@ -24,7 +24,7 @@ namespace NumFlat
 
             if (a.RowCount < a.ColCount)
             {
-                throw new ArgumentException($"The matrix row count must be greater than or equal to its column count, but they were '{a.RowCount}' and '{a.ColCount}'.");
+                throw new ArgumentException($"The matrix row count must be greater than or equal to its column count, but they were '{a.RowCount}' and '{a.ColCount}'.", nameof(a));
             }
 
             var q = new Mat<float>(a.RowCount, a.ColCount);
@@ -55,27 +55,27 @@ namespace NumFlat
 
             if (a.RowCount < a.ColCount)
             {
-                throw new ArgumentException($"The row count of 'a' must be greater than or equal to its column count, but they were '{a.RowCount}' and '{a.ColCount}'.");
+                throw new ArgumentException($"The row count of 'a' must be greater than or equal to its column count, but they were '{a.RowCount}' and '{a.ColCount}'.", nameof(a));
             }
 
             if (q.RowCount != a.RowCount)
             {
-                throw new ArgumentException($"The row count of 'q' must be '{a.RowCount}', but was '{q.RowCount}'.");
+                throw new ArgumentException($"The row count of 'q' must be '{a.RowCount}', but was '{q.RowCount}'.", nameof(q));
             }
 
             if (q.ColCount != a.ColCount)
             {
-                throw new ArgumentException($"The column count of 'q' must be '{a.ColCount}', but was '{q.ColCount}'.");
+                throw new ArgumentException($"The column count of 'q' must be '{a.ColCount}', but was '{q.ColCount}'.", nameof(q));
             }
 
             if (r.RowCount != a.ColCount)
             {
-                throw new ArgumentException($"The row count of 'r' must be '{a.ColCount}', but was '{r.RowCount}'.");
+                throw new ArgumentException($"The row count of 'r' must be '{a.ColCount}', but was '{r.RowCount}'.", nameof(r));
             }
 
             if (r.ColCount != a.ColCount)
             {
-                throw new ArgumentException($"The column count of 'r' must be '{a.ColCount}', but was '{r.ColCount}'.");
+                throw new ArgumentException($"The column count of 'r' must be '{a.ColCount}', but was '{r.ColCount}'.", nameof(r));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -154,12 +154,12 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The matrix Q.
+        /// Gets the matrix Q.
         /// </summary>
         public ref readonly Mat<float> Q => ref q;
 
         /// <summary>
-        /// The matrix R.
+        /// Gets the matrix R.
         /// </summary>
         public ref readonly Mat<float> R => ref r;
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 
 namespace NumFlat
@@ -179,7 +179,7 @@ namespace NumFlat
         /// The vector y.
         /// </param>
         /// <param name="conjugateY">
-        /// If true, the vector y is treated as conjugated.
+        /// If <see langword="true"/>, the vector y is treated as conjugated.
         /// </param>
         /// <returns>
         /// The outer product.
@@ -401,7 +401,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.
@@ -424,7 +424,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.
@@ -447,7 +447,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.
@@ -470,7 +470,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.
@@ -500,7 +500,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.
@@ -530,7 +530,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Normalize the vector.
+        /// Normalizes the vector.
         /// </summary>
         /// <param name="x">
         /// The vector to be normalized.

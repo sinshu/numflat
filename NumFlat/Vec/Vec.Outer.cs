@@ -29,12 +29,12 @@ namespace NumFlat
 
             if (destination.RowCount != x.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != y.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             fixed (float* px = x.Memory.Span)
@@ -68,12 +68,12 @@ namespace NumFlat
 
             if (destination.RowCount != x.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != y.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             fixed (double* px = x.Memory.Span)
@@ -97,7 +97,7 @@ namespace NumFlat
         /// The destination of the outer product.
         /// </param>
         /// <param name="conjugateY">
-        /// If true, the vector y is treated as conjugated.
+        /// If <see langword="true"/>, the vector y is treated as conjugated.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -110,12 +110,12 @@ namespace NumFlat
 
             if (destination.RowCount != x.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{x.Count}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != y.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{y.Count}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             fixed (Complex* px = x.Memory.Span)

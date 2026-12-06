@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.CompilerServices;
 
 namespace NumFlat.SignalProcessing
@@ -6,8 +6,7 @@ namespace NumFlat.SignalProcessing
     public static partial class SignalProcessing
     {
         /// <summary>
-        /// The given sequence is resampled using sinc function interpolation.
-        /// The interpolation process is performed using Lanczos resampling.
+        /// Resamples the given sequence using sinc function interpolation (Lanczos resampling).
         /// </summary>
         /// <param name="source">
         /// The source signal to be resampled.
@@ -36,8 +35,7 @@ namespace NumFlat.SignalProcessing
         }
 
         /// <summary>
-        /// The given sequence is resampled using sinc function interpolation.
-        /// The interpolation process is performed using Lanczos resampling.
+        /// Resamples the given sequence using sinc function interpolation (Lanczos resampling).
         /// </summary>
         /// <param name="source">
         /// The source signal to be resampled.
@@ -71,17 +69,17 @@ namespace NumFlat.SignalProcessing
         {
             if (p < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(p), "The upsampling factor must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(p), $"The upsampling factor must be greater than or equal to one, but was '{p}'.");
             }
 
             if (q < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(q), "The downsampling factor must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(q), $"The downsampling factor must be greater than or equal to one, but was '{q}'.");
             }
 
             if (a < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(a), "The quality factor of the Lanczos resampling must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(nameof(a), $"The quality factor of the Lanczos resampling must be greater than or equal to one, but was '{a}'.");
             }
 
             var greatestCommonDivisor = Special.GreatestCommonDivisor(p, q);

@@ -27,7 +27,7 @@ namespace NumFlat
             {
                 if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                 {
-                    throw new ArgumentException("All source matrices must have the same dimensions as the destination.");
+                    throw new ArgumentException("All source matrices must have the same dimensions as the destination.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -36,7 +36,7 @@ namespace NumFlat
 
             if (count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one matrix.");
+                throw new ArgumentException("The sequence must contain at least one matrix.", nameof(xs));
             }
 
             destination.DivInplace(count);
@@ -64,7 +64,7 @@ namespace NumFlat
                 {
                     if (x.RowCount == 0 || x.ColCount == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty matrices.");
+                        throw new ArgumentException("The sequence cannot contain empty matrices.", nameof(xs));
                     }
 
                     destination = new Mat<double>(x.RowCount, x.ColCount);
@@ -72,7 +72,7 @@ namespace NumFlat
 
                 if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                 {
-                    throw new ArgumentException("All matrices must have the same dimensions.");
+                    throw new ArgumentException("All matrices must have the same dimensions.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -81,7 +81,7 @@ namespace NumFlat
 
             if (count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one matrix.");
+                throw new ArgumentException("The sequence must contain at least one matrix.", nameof(xs));
             }
 
             destination.DivInplace(count);
@@ -112,12 +112,12 @@ namespace NumFlat
 
             if (destination.RowCount != mean.RowCount || destination.ColCount != mean.ColCount)
             {
-                throw new ArgumentException($"The destination matrix must have dimensions '{mean.RowCount} x {mean.ColCount}', but it had '{destination.RowCount} x {destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have dimensions '{mean.RowCount} x {mean.ColCount}', but it had '{destination.RowCount} x {destination.ColCount}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             destination.Clear();
@@ -127,7 +127,7 @@ namespace NumFlat
             {
                 if (x.RowCount != mean.RowCount || x.ColCount != mean.ColCount)
                 {
-                    throw new ArgumentException("All source matrices must have the same dimensions as the mean matrix.");
+                    throw new ArgumentException("All source matrices must have the same dimensions as the mean matrix.", nameof(xs));
                 }
 
                 AccumulateVariance(x, mean, destination);
@@ -160,7 +160,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean();
@@ -187,7 +187,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var (mean, tmp) = xs.MeanAndVariance(ddof);

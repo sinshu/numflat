@@ -13,7 +13,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly Mat<double> eigenVectors;
 
         /// <summary>
-        /// Performs principal component analysis (PCA).
+        /// Initializes a new instance of the <see cref="PrincipalComponentAnalysis"/> class by performing principal component analysis (PCA).
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -52,7 +52,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates principal component analysis (PCA) from fitted parameters.
+        /// Initializes a new instance of the <see cref="PrincipalComponentAnalysis"/> class from fitted parameters.
         /// </summary>
         /// <param name="mean">
         /// The mean vector of the source vectors.

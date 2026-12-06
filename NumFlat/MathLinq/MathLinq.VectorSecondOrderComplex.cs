@@ -28,7 +28,7 @@ namespace NumFlat
             {
                 if (x.Count != destination.Count)
                 {
-                    throw new ArgumentException("All source vectors must have the same length as the destination.");
+                    throw new ArgumentException("All source vectors must have the same length as the destination.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -37,7 +37,7 @@ namespace NumFlat
 
             if (count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one vector.");
+                throw new ArgumentException("The sequence must contain at least one vector.", nameof(xs));
             }
 
             destination.DivInplace(count);
@@ -65,7 +65,7 @@ namespace NumFlat
                 {
                     if (x.Count == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty vectors.");
+                        throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(xs));
                     }
 
                     destination = new Vec<Complex>(x.Count);
@@ -73,7 +73,7 @@ namespace NumFlat
 
                 if (x.Count != destination.Count)
                 {
-                    throw new ArgumentException("All vectors must have the same length.");
+                    throw new ArgumentException("All vectors must have the same length.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -82,7 +82,7 @@ namespace NumFlat
 
             if (count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one vector.");
+                throw new ArgumentException("The sequence must contain at least one vector.", nameof(xs));
             }
 
             destination.DivInplace(count);
@@ -113,12 +113,12 @@ namespace NumFlat
 
             if (destination.Count != mean.Count)
             {
-                throw new ArgumentException($"The destination vector must have length '{mean.Count}', but its length was '{destination.Count}'.");
+                throw new ArgumentException($"The destination vector must have length '{mean.Count}', but its length was '{destination.Count}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             destination.Clear();
@@ -128,7 +128,7 @@ namespace NumFlat
             {
                 if (x.Count != mean.Count)
                 {
-                    throw new ArgumentException("All source vectors must have the same length as the mean vector.");
+                    throw new ArgumentException("All source vectors must have the same length as the mean vector.", nameof(xs));
                 }
 
                 AccumulateVariance(x, mean, destination);
@@ -166,17 +166,17 @@ namespace NumFlat
 
             if (destination.RowCount != mean.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{mean.Count}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{mean.Count}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != mean.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{mean.Count}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{mean.Count}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var one = Complex.One;
@@ -194,7 +194,7 @@ namespace NumFlat
                 {
                     if (x.Count != mean.Count)
                     {
-                        throw new ArgumentException("All source vectors must have the same length as the mean vector.");
+                        throw new ArgumentException("All source vectors must have the same length as the mean vector.", nameof(xs));
                     }
 
                     Vec.Sub(x, mean, centered);
@@ -236,7 +236,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean();
@@ -263,7 +263,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean();
@@ -290,7 +290,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var (mean, tmp) = xs.MeanAndVariance(ddof);

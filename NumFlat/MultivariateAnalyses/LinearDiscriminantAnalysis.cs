@@ -14,7 +14,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly Mat<double> eigenVectors;
 
         /// <summary>
-        /// Performs linear discriminant analysis (LDA).
+        /// Initializes a new instance of the <see cref="LinearDiscriminantAnalysis"/> class by performing linear discriminant analysis (LDA).
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -61,7 +61,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates linear discriminant analysis (LDA) from fitted parameters.
+        /// Initializes a new instance of the <see cref="LinearDiscriminantAnalysis"/> class from fitted parameters.
         /// </summary>
         /// <param name="mean">
         /// The mean vector of the source vectors.

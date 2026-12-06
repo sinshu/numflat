@@ -16,7 +16,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly Mat<double> projection;
 
         /// <summary>
-        /// Performs kernel principal component analysis (kernel PCA).
+        /// Initializes a new instance of the <see cref="KernelPrincipalComponentAnalysis"/> class by performing kernel principal component analysis (kernel PCA).
         /// </summary>
         /// <param name="xs">
         /// The source vectors.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,7 +13,7 @@ namespace NumFlat.MultivariateAnalyses
         private Mat<double> h;
 
         /// <summary>
-        /// Performs non-negative matrix factorization (NMF).
+        /// Initializes a new instance of the <see cref="NonnegativeMatrixFactorization"/> class by performing non-negative matrix factorization (NMF).
         /// </summary>
         /// <param name="xs">
         /// The source vectors used to form matrix V, where each vector from the list is placed as a column vector in matrix V.
@@ -26,7 +26,7 @@ namespace NumFlat.MultivariateAnalyses
         /// </param>
         /// <param name="random">
         /// A random number generator for the initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <exception cref="FittingFailureException">
         /// Failed to fit the model.
@@ -38,7 +38,7 @@ namespace NumFlat.MultivariateAnalyses
 
             if (componentCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(componentCount), "The number of basis vectors must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(componentCount), $"The number of basis vectors must be greater than zero, but was '{componentCount}'.");
             }
 
             if (options == null)
@@ -77,7 +77,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates non-negative matrix factorization (NMF) from fitted parameters.
+        /// Initializes a new instance of the <see cref="NonnegativeMatrixFactorization"/> class from fitted parameters.
         /// </summary>
         /// <param name="w">
         /// The basis vectors.
@@ -96,7 +96,7 @@ namespace NumFlat.MultivariateAnalyses
 
             if (w.ColCount != h.RowCount)
             {
-                throw new ArgumentException($"The column count of W must match the row count of H, but they were '{w.ColCount}' and '{h.RowCount}'.");
+                throw new ArgumentException($"The column count of 'w' must match the row count of 'h', but they were '{w.ColCount}' and '{h.RowCount}'.");
             }
 
             this.w = w;
@@ -114,7 +114,7 @@ namespace NumFlat.MultivariateAnalyses
         /// </param>
         /// <param name="random">
         /// A random number generator for the initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <returns>
         /// The randomized matrices W and H.
@@ -174,12 +174,12 @@ namespace NumFlat.MultivariateAnalyses
 
             if (sourceW.RowCount != destinationW.RowCount || sourceW.ColCount != destinationW.ColCount)
             {
-                throw new ArgumentException($"The dimensions of 'destinationW' must be '{sourceW.RowCount} x {sourceW.ColCount}', but were '{destinationW.RowCount} x {destinationW.ColCount}'.");
+                throw new ArgumentException($"The dimensions of 'destinationW' must be '{sourceW.RowCount} x {sourceW.ColCount}', but were '{destinationW.RowCount} x {destinationW.ColCount}'.", nameof(destinationW));
             }
 
             if (sourceH.RowCount != destinationH.RowCount || sourceH.ColCount != destinationH.ColCount)
             {
-                throw new ArgumentException($"The dimensions of 'destinationH' must be '{sourceH.RowCount} x {sourceH.ColCount}', but were '{destinationH.RowCount} x {destinationH.ColCount}'.");
+                throw new ArgumentException($"The dimensions of 'destinationH' must be '{sourceH.RowCount} x {sourceH.ColCount}', but were '{destinationH.RowCount} x {destinationH.ColCount}'.", nameof(destinationH));
             }
 
             if (sourceW.ColCount != sourceH.RowCount)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,7 +16,7 @@ namespace NumFlat.MultivariateAnalyses
         private Mat<double> mixingMatrix;
 
         /// <summary>
-        /// Performs independent component analysis (ICA).
+        /// Initializes a new instance of the <see cref="IndependentComponentAnalysis"/> class by performing independent component analysis (ICA).
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -29,7 +29,7 @@ namespace NumFlat.MultivariateAnalyses
         /// </param>
         /// <param name="random">
         /// A random number generator for initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         /// <exception cref="FittingFailureException">
         /// Failed to fit the model.
@@ -56,7 +56,7 @@ namespace NumFlat.MultivariateAnalyses
 
             if (!(1 <= componentCount && componentCount <= pca.SourceDimension))
             {
-                throw new ArgumentException($"The number of components must be in the range from one through '{pca.SourceDimension}', but was '{componentCount}'.", nameof(componentCount));
+                throw new ArgumentOutOfRangeException(nameof(componentCount), $"The number of components must be in the range from one through '{pca.SourceDimension}', but was '{componentCount}'.");
             }
 
             if (options == null)
@@ -169,7 +169,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates independent component analysis (ICA) from fitted parameters.
+        /// Initializes a new instance of the <see cref="IndependentComponentAnalysis"/> class from fitted parameters.
         /// </summary>
         /// <param name="mean">
         /// The mean vector of the source vectors.

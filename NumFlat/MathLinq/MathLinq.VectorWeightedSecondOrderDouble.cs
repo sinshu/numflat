@@ -46,12 +46,12 @@ namespace NumFlat
 
                         if (x.Count != destination.Count)
                         {
-                            throw new ArgumentException("All source vectors must have the same length as the destination.");
+                            throw new ArgumentException("All source vectors must have the same length as the destination.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -114,7 +114,7 @@ namespace NumFlat
                         {
                             if (x.Count == 0)
                             {
-                                throw new ArgumentException("The sequence cannot contain empty vectors.");
+                                throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(xs));
                             }
 
                             destination = new Vec<double>(x.Count);
@@ -122,12 +122,12 @@ namespace NumFlat
 
                         if (x.Count != destination.Count)
                         {
-                            throw new ArgumentException("All vectors must have the same length.");
+                            throw new ArgumentException("All vectors must have the same length.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -178,12 +178,12 @@ namespace NumFlat
 
             if (destination.Count != mean.Count)
             {
-                throw new ArgumentException($"The destination vector must have length '{mean.Count}', but its length was '{destination.Count}'.");
+                throw new ArgumentException($"The destination vector must have length '{mean.Count}', but its length was '{destination.Count}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             destination.Clear();
@@ -209,12 +209,12 @@ namespace NumFlat
 
                         if (x.Count != mean.Count)
                         {
-                            throw new ArgumentException("All source vectors must have the same length as the mean vector.");
+                            throw new ArgumentException("All source vectors must have the same length as the mean vector.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedVariance(x, w, mean, destination);
@@ -264,17 +264,17 @@ namespace NumFlat
 
             if (destination.RowCount != mean.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{mean.Count}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{mean.Count}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != mean.Count)
             {
-                throw new ArgumentException($"The destination matrix must have '{mean.Count}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{mean.Count}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             using var ucentered = new TemporalVector<double>(mean.Count);
@@ -306,12 +306,12 @@ namespace NumFlat
 
                             if (x.Count != mean.Count)
                             {
-                                throw new ArgumentException("All source vectors must have the same length as the mean vector.");
+                                throw new ArgumentException("All source vectors must have the same length as the mean vector.", nameof(xs));
                             }
 
                             if (w < 0)
                             {
-                                throw new ArgumentException("The weights cannot contain negative values.");
+                                throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                             }
 
                             Vec.Sub(x, mean, centered);
@@ -365,7 +365,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean(weights);
@@ -396,7 +396,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean(weights);
@@ -427,7 +427,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var (mean, tmp) = xs.MeanAndVariance(weights, ddof);

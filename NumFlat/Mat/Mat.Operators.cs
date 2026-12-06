@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
@@ -189,16 +189,16 @@ namespace NumFlat
         /// Computes a scalar-and-matrix multiplication, <c>x * Y</c>.
         /// </summary>
         /// <param name="x">
-        /// The scalar X.
+        /// The scalar x.
         /// </param>
         /// <param name="y">
         /// The matrix Y.
         /// </param>
         /// <returns>
-        /// The scalar-and-matri multiplication.
+        /// The scalar-and-matrix multiplication.
         /// </returns>
         /// <remarks>
-        /// This method allocates a new matrix which is independent from the original matrices.
+        /// This method allocates a new matrix which is independent from the original matrix.
         /// To avoid the allocation, use <see cref="Mat.Mul{T}(in Mat{T}, T, in Mat{T})"/> instead.
         /// </remarks>
         public static Mat<T> operator *(T x, in Mat<T> y)

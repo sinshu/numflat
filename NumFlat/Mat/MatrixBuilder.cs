@@ -29,7 +29,7 @@ namespace NumFlat
         {
             if (rows.Length == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one row.");
+                throw new ArgumentException("The sequence must contain at least one row.", nameof(rows));
             }
 
             var rowCount = rows.Length;
@@ -39,12 +39,12 @@ namespace NumFlat
             {
                 if (row.IsEmpty)
                 {
-                    throw new ArgumentException("The sequence cannot contain empty rows.");
+                    throw new ArgumentException("The sequence cannot contain empty rows.", nameof(rows));
                 }
 
                 if (row.Count != colCount)
                 {
-                    throw new ArgumentException("All rows must have the same length.");
+                    throw new ArgumentException("All rows must have the same length.", nameof(rows));
                 }
             }
 
@@ -81,12 +81,12 @@ namespace NumFlat
         {
             if (rowCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(rowCount), "The number of rows must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(rowCount), $"The number of rows must be greater than zero, but was '{rowCount}'.");
             }
 
             if (colCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(colCount), "The number of columns must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(colCount), $"The number of columns must be greater than zero, but was '{colCount}'.");
             }
 
             var mat = new Mat<T>(rowCount, colCount);
@@ -117,12 +117,12 @@ namespace NumFlat
         {
             if (rowCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(rowCount), "The number of rows must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(rowCount), $"The number of rows must be greater than zero, but was '{rowCount}'.");
             }
 
             if (colCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(colCount), "The number of columns must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(colCount), $"The number of columns must be greater than zero, but was '{colCount}'.");
             }
 
             ThrowHelper.ThrowIfNull(func, nameof(func));
@@ -156,7 +156,7 @@ namespace NumFlat
         {
             if (count <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(count), "The order of the matrix must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(count), $"The order of the matrix must be greater than zero, but was '{count}'.");
             }
 
             var identity = new Mat<T>(count, count);
@@ -187,12 +187,12 @@ namespace NumFlat
         {
             if (rowCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(rowCount), "The number of rows must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(rowCount), $"The number of rows must be greater than zero, but was '{rowCount}'.");
             }
 
             if (colCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(colCount), "The number of columns must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(colCount), $"The number of columns must be greater than zero, but was '{colCount}'.");
             }
 
             var identity = new Mat<T>(rowCount, colCount);
@@ -245,7 +245,7 @@ namespace NumFlat
         {
             if (elements.GetLength(0) == 0 || elements.GetLength(1) == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one element.");
+                throw new ArgumentException("The sequence must contain at least one element.", nameof(elements));
             }
 
             var destination = new Mat<T>(elements.GetLength(0), elements.GetLength(1));
@@ -285,7 +285,7 @@ namespace NumFlat
             var array = elements.ToArray();
             if (array.Length == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one element.");
+                throw new ArgumentException("The sequence must contain at least one element.", nameof(elements));
             }
 
             var matrix = new Mat<T>(array.Length, array.Length);
@@ -332,7 +332,7 @@ namespace NumFlat
             {
                 if (i == limit)
                 {
-                    throw new ArgumentException($"The sequence contains more elements than the '{rowCount} x {colCount}' matrix can hold.");
+                    throw new ArgumentException($"The sequence contains more elements than the '{rowCount} x {colCount}' matrix can hold.", nameof(elements));
                 }
 
                 fm[i, i] = element;
@@ -367,7 +367,7 @@ namespace NumFlat
                 {
                     if (row.Length == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty rows.");
+                        throw new ArgumentException("The sequence cannot contain empty rows.", nameof(rows));
                     }
 
                     colCount = row.Length;
@@ -375,7 +375,7 @@ namespace NumFlat
 
                 if (row.Length != colCount)
                 {
-                    throw new ArgumentException("All rows must have the same length.");
+                    throw new ArgumentException("All rows must have the same length.", nameof(rows));
                 }
 
                 cache.Add(row);
@@ -384,7 +384,7 @@ namespace NumFlat
             var rowCount = cache.Count;
             if (rowCount == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one row.");
+                throw new ArgumentException("The sequence must contain at least one row.", nameof(rows));
             }
 
             var destination = new Mat<T>(rowCount, colCount);
@@ -403,7 +403,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Create a new matrix from the specified columns.
+        /// Creates a new matrix from the specified columns.
         /// </summary>
         /// <typeparam name="T">
         /// The type of elements in the matrix.
@@ -427,7 +427,7 @@ namespace NumFlat
                 {
                     if (col.Length == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty columns.");
+                        throw new ArgumentException("The sequence cannot contain empty columns.", nameof(cols));
                     }
 
                     rowCount = col.Length;
@@ -435,7 +435,7 @@ namespace NumFlat
 
                 if (col.Length != rowCount)
                 {
-                    throw new ArgumentException("All columns must have the same length.");
+                    throw new ArgumentException("All columns must have the same length.", nameof(cols));
                 }
 
                 cache.Add(col);
@@ -444,7 +444,7 @@ namespace NumFlat
             var colCount = cache.Count;
             if (colCount == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one column.");
+                throw new ArgumentException("The sequence must contain at least one column.", nameof(cols));
             }
 
             var destination = new Mat<T>(rowCount, colCount);
@@ -481,7 +481,7 @@ namespace NumFlat
         {
             if (rows.Count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one row.");
+                throw new ArgumentException("The sequence must contain at least one row.", nameof(rows));
             }
 
             var rowCount = rows.Count;
@@ -491,12 +491,12 @@ namespace NumFlat
             {
                 if (row.IsEmpty)
                 {
-                    throw new ArgumentException("The sequence cannot contain empty vectors.");
+                    throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(rows));
                 }
 
                 if (row.Count != colCount)
                 {
-                    throw new ArgumentException("All vectors must have the same length.");
+                    throw new ArgumentException("All vectors must have the same length.", nameof(rows));
                 }
             }
 
@@ -530,7 +530,7 @@ namespace NumFlat
         {
             if (cols.Count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one row.");
+                throw new ArgumentException("The sequence must contain at least one column.", nameof(cols));
             }
 
             var rowCount = cols[0].Count;
@@ -540,12 +540,12 @@ namespace NumFlat
             {
                 if (col.IsEmpty)
                 {
-                    throw new ArgumentException("The sequence cannot contain empty vectors.");
+                    throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(cols));
                 }
 
                 if (col.Count != rowCount)
                 {
-                    throw new ArgumentException("All vectors must have the same length.");
+                    throw new ArgumentException("All vectors must have the same length.", nameof(cols));
                 }
             }
 

@@ -50,7 +50,7 @@ namespace NumFlat
         {
             if (elements.Length == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one element.");
+                throw new ArgumentException("The sequence must contain at least one element.", nameof(elements));
             }
 
             return new Vec<T>(elements.ToArray());
@@ -75,7 +75,7 @@ namespace NumFlat
         {
             if (count <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(count), "The vector length must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(count), $"The vector length must be greater than zero, but was '{count}'.");
             }
 
             var vec = new Vec<T>(count);
@@ -103,7 +103,7 @@ namespace NumFlat
         {
             if (count <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(count), "The vector length must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(count), $"The vector length must be greater than zero, but was '{count}'.");
             }
 
             ThrowHelper.ThrowIfNull(func, nameof(func));
@@ -137,7 +137,7 @@ namespace NumFlat
             var array = elements.ToArray();
             if (array.Length == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one element.");
+                throw new ArgumentException("The sequence must contain at least one element.", nameof(elements));
             }
 
             return new Vec<T>(array);

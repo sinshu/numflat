@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 
 namespace NumFlat
@@ -12,7 +12,7 @@ namespace NumFlat
     public interface IVectorToVectorInverseTransform<T> : IVectorToVectorTransform<T> where T : unmanaged, INumberBase<T>
     {
         /// <summary>
-        /// Inverse transforms the source vector.
+        /// Applies the inverse transform to the source vector.
         /// </summary>
         /// <param name="source">
         /// The source vector to be inverse transformed.
@@ -31,7 +31,7 @@ namespace NumFlat
     public static class VectorToVectorInverseTransform
     {
         /// <summary>
-        /// Inverse transforms the source vector.
+        /// Applies the inverse transform to the source vector.
         /// </summary>
         /// <typeparam name="T">
         /// The type of elements in the vector.

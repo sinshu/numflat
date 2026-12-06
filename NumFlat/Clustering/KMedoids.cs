@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,6 +7,9 @@ namespace NumFlat.Clustering
     /// <summary>
     /// Provides the k-medoids clustering algorithm.
     /// </summary>
+    /// <typeparam name="T">
+    /// The type of features to be clustered.
+    /// </typeparam>
     public sealed class KMedoids<T>
     {
         private DistanceMetric<T, T> dm;
@@ -15,7 +18,7 @@ namespace NumFlat.Clustering
         private T[] medoids;
 
         /// <summary>
-        /// Clusters the features using the k-medoids algorithm.
+        /// Initializes a new instance of the <see cref="KMedoids{T}"/> class by clustering the features using the k-medoids algorithm.
         /// </summary>
         /// <param name="xs">
         /// The source features.
@@ -28,7 +31,7 @@ namespace NumFlat.Clustering
         /// </param>
         /// <param name="random">
         /// A random number generator for the k-medoids++ initialization.
-        /// If null, <see cref="Random.Shared"/> is used.
+        /// If <see langword="null"/>, <see cref="Random.Shared"/> is used.
         /// </param>
         public KMedoids(IReadOnlyList<T> xs, DistanceMetric<T, T> dm, int clusterCount, Random? random = null)
         {
@@ -47,7 +50,7 @@ namespace NumFlat.Clustering
 
             if (xs.Count < clusterCount)
             {
-                throw new ArgumentException($"The number of source features must be greater than the number of clusters, but they were '{xs.Count}' and '{clusterCount}'.", nameof(xs));
+                throw new ArgumentException($"The number of source features must be greater than or equal to the number of clusters, but they were '{xs.Count}' and '{clusterCount}'.", nameof(xs));
             }
 
             this.dm = dm;

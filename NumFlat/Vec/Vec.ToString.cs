@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Text;
 
@@ -11,7 +11,7 @@ namespace NumFlat
         private const int maxVisibleRowCount = 10;
 
         /// <summary>
-        /// Format the vector as a string suitable for display on a console.
+        /// Formats the vector as a string suitable for display on a console.
         /// </summary>
         /// <returns>
         /// The formatted string.
@@ -22,13 +22,13 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Format the vector as a string suitable for display on a console.
+        /// Formats the vector as a string suitable for display on a console.
         /// </summary>
         /// <param name="format">
-        /// <inheritdoc/>
+        /// The format to use for each element, or <see langword="null"/> to use the default format.
         /// </param>
         /// <param name="provider">
-        /// <inheritdoc/>
+        /// The provider to use to format each element, or <see langword="null"/> to use the default format provider.
         /// </param>
         /// <returns>
         /// The formatted string.

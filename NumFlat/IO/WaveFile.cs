@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
@@ -39,7 +39,7 @@ namespace NumFlat.IO
                 reader.ReadInt32();
                 if (reader.ReadInt32() != waveHeader)
                 {
-                    throw new InvalidDataException("The file is not a wave file.");
+                    throw new InvalidDataException("The file is not a WAV file.");
                 }
 
                 SampleFormat sampleFormat = 0;
@@ -103,7 +103,7 @@ namespace NumFlat.IO
                 reader.ReadInt32();
                 if (reader.ReadInt32() != waveHeader)
                 {
-                    throw new InvalidDataException("The file is not a wave file.");
+                    throw new InvalidDataException("The file is not a WAV file.");
                 }
 
                 SampleFormat sampleFormat = 0;
@@ -160,7 +160,7 @@ namespace NumFlat.IO
             }
             else
             {
-                throw new InvalidDataException($"The WAV sample format with format tag '{formatTag}' and '{bitsPerSample}' bits per sample is not supported.");
+                throw new NotSupportedException($"The WAV sample format with format tag '{formatTag}' and '{bitsPerSample}' bits per sample is not supported.");
             }
 
             var channelCount = (int)BitConverter.ToInt16(buffer.Slice(2, 2));
@@ -228,7 +228,7 @@ namespace NumFlat.IO
                 }
                 else
                 {
-                    throw new InvalidDataException($"The sample format '{(int)sampleFormat}' is not supported.");
+                    throw new NotSupportedException($"The sample format '{(int)sampleFormat}' is not supported.");
                 }
             }
 
@@ -273,7 +273,7 @@ namespace NumFlat.IO
             }
             else
             {
-                throw new InvalidDataException($"The sample format '{(int)sampleFormat}' is not supported.");
+                throw new NotSupportedException($"The sample format '{(int)sampleFormat}' is not supported.");
             }
 
             return data;
@@ -288,7 +288,7 @@ namespace NumFlat.IO
                 case SampleFormat.Float32:
                     return 4;
                 default:
-                    throw new InvalidDataException($"The sample format '{(int)sampleFormat}' is not supported.");
+                    throw new NotSupportedException($"The sample format '{(int)sampleFormat}' is not supported.");
             }
         }
 
@@ -311,12 +311,12 @@ namespace NumFlat.IO
 
             if (data.Count == 0)
             {
-                throw new ArgumentException("The data must contain at least one channel.");
+                throw new ArgumentException("The data must contain at least one channel.", nameof(data));
             }
 
             if (sampleRate <= 0)
             {
-                throw new ArgumentException("The sample rate must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(sampleRate), $"The sample rate must be greater than zero, but was '{sampleRate}'.");
             }
 
             var sampleCount = 0;
@@ -381,7 +381,7 @@ namespace NumFlat.IO
 
             if (sampleRate <= 0)
             {
-                throw new ArgumentException("The sample rate must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(sampleRate), $"The sample rate must be greater than zero, but was '{sampleRate}'.");
             }
 
             var dataSize = GetSampleSize(SampleFormat.Int16) * data.Count;
