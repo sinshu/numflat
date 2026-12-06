@@ -206,7 +206,8 @@ namespace NumFlat.Clustering
 
             public IEnumerator<DbScanPoint<T>> GetEnumerator() => ((IEnumerable<DbScanPoint<T>>)points).GetEnumerator();
 
-            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+            // Intentionally not implemented to avoid accidentally falling back to the non-generic slow path.
+            IEnumerator IEnumerable.GetEnumerator() => throw new NotImplementedException();
 
             public int Count => points.Length;
         }

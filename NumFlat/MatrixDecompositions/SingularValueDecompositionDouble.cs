@@ -54,7 +54,7 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException($"The length of 's' must be '{Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -97,7 +97,7 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException($"The length of 's' must be '{Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             if (u.RowCount != a.RowCount || u.ColCount != a.RowCount)
@@ -148,7 +148,7 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException($"The length of 's' must be '{Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             if (u.RowCount != a.RowCount || u.ColCount != a.RowCount)

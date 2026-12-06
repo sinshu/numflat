@@ -56,7 +56,7 @@ namespace NumFlat
 
             if (memory.Length != stride * (count - 1) + 1)
             {
-                throw new ArgumentException($"The length of 'memory' must be '{stride * (count - 1) + 1}', but was '{memory.Length}'.", nameof(memory));
+                throw new ArgumentException($"The length of 'memory' must be 'stride * (count - 1) + 1 = {stride * (count - 1) + 1}', but was '{memory.Length}'.", nameof(memory));
             }
 
             this.count = count;

@@ -70,12 +70,12 @@ namespace NumFlat
 
             if (l.ColCount != min)
             {
-                throw new ArgumentException($"The column count of 'l' must be '{min}', but was '{l.ColCount}'.", nameof(l));
+                throw new ArgumentException($"The column count of 'l' must be 'min(a.RowCount, a.ColCount) = {min}', but was '{l.ColCount}'.", nameof(l));
             }
 
             if (u.RowCount != min)
             {
-                throw new ArgumentException($"The row count of 'u' must be '{min}', but was '{u.RowCount}'.", nameof(u));
+                throw new ArgumentException($"The row count of 'u' must be 'min(a.RowCount, a.ColCount) = {min}', but was '{u.RowCount}'.", nameof(u));
             }
 
             if (u.ColCount != a.ColCount)
