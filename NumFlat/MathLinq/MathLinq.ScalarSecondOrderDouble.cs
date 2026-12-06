@@ -24,7 +24,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Average();

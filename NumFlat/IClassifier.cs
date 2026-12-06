@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 
 namespace NumFlat
@@ -7,7 +7,7 @@ namespace NumFlat
     /// Provides common functionality across classification methods.
     /// </summary>
     /// <typeparam name="T">
-    /// The type of elements in the matrix.
+    /// The type of elements in feature vectors.
     /// </typeparam>
     public interface IClassifier<T> where T : unmanaged, INumberBase<T>
     {
@@ -28,7 +28,7 @@ namespace NumFlat
         public int Dimension { get; }
 
         /// <summary>
-        /// The number of classes.
+        /// Gets the number of classes.
         /// </summary>
         public int ClassCount { get; }
     }

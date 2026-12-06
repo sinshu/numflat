@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -21,7 +21,7 @@ namespace NumFlat.TimeSeries
         private Mat<double> costMatrix;
 
         /// <summary>
-        /// Computes the sDTW cost matrix from the given query and long sequence.
+        /// Initializes a new instance of the <see cref="SubsequenceDynamicTimeWarping{T, U}"/> class by computing the sDTW cost matrix from the given query and long sequence.
         /// </summary>
         /// <param name="query">
         /// The query sequence.
@@ -149,6 +149,12 @@ namespace NumFlat.TimeSeries
         /// <summary>
         /// Computes the sDTW cost matrix from the given query and long sequence.
         /// </summary>
+        /// <typeparam name="T">
+        /// The type of elements in the query sequence.
+        /// </typeparam>
+        /// <typeparam name="U">
+        /// The type of elements in the long sequence.
+        /// </typeparam>
         /// <param name="query">
         /// The query sequence.
         /// </param>

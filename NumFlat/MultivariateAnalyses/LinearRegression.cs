@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace NumFlat.MultivariateAnalyses
 {
     /// <summary>
-    /// Performs linear regression.
+    /// Provides linear regression.
     /// </summary>
     public sealed class LinearRegression : IVectorToScalarTransform<double>
     {
@@ -13,7 +13,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly double intercept;
 
         /// <summary>
-        /// Performs linear regression.
+        /// Initializes a new instance of the <see cref="LinearRegression"/> class by performing linear regression.
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -114,7 +114,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates linear regression from fitted parameters.
+        /// Initializes a new instance of the <see cref="LinearRegression"/> class from fitted parameters.
         /// </summary>
         /// <param name="coefficients">
         /// The coefficients.

@@ -13,7 +13,7 @@ namespace NumFlat.Clustering
         private double tolerance;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="GaussianMixtureModelOptions"/> with default parameters.
+        /// Initializes a new instance of the <see cref="GaussianMixtureModelOptions"/> class with default parameters.
         /// </summary>
         public GaussianMixtureModelOptions()
         {
@@ -66,7 +66,7 @@ namespace NumFlat.Clustering
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The maximum number of iterations must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The maximum number of iterations must be greater than zero, but was '{value}'.");
                 }
 
                 maxIterations = value;
@@ -84,7 +84,7 @@ namespace NumFlat.Clustering
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The tolerance value must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The tolerance value must be greater than zero, but was '{value}'.");
                 }
 
                 tolerance = value;

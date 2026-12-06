@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,7 +16,7 @@ namespace NumFlat.Distributions
         private IReadOnlyList<double> weights;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="EmdSignature{T}"/> with the specified features and weights.
+        /// Initializes a new instance of the <see cref="EmdSignature{T}"/> class with the specified features and weights.
         /// </summary>
         /// <param name="features">
         /// A list of features representing the signature.
@@ -36,12 +36,12 @@ namespace NumFlat.Distributions
 
             if (features.Count == 0)
             {
-                throw new ArgumentException("At least one feature is required.");
+                throw new ArgumentException("At least one feature is required.", nameof(features));
             }
 
             if (weights.Any(w => w < 0))
             {
-                throw new ArgumentException("Negative weight values are not allowed.");
+                throw new ArgumentException("Negative weight values are not allowed.", nameof(weights));
             }
 
             this.features = features;

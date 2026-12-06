@@ -13,7 +13,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly Mat<double> eigenVectors;
 
         /// <summary>
-        /// Performs common spatial pattern (CSP).
+        /// Initializes a new instance of the <see cref="CommonSpatialPattern"/> class by performing common spatial pattern (CSP).
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -103,7 +103,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates common spatial pattern (CSP) from fitted parameters.
+        /// Initializes a new instance of the <see cref="CommonSpatialPattern"/> class from fitted parameters.
         /// </summary>
         /// <param name="eigenValues">
         /// The eigenvalues obtained from the generalized eigenvalue decomposition.

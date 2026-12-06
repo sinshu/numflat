@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace NumFlat.MultivariateAnalyses
 {
@@ -28,14 +28,14 @@ namespace NumFlat.MultivariateAnalyses
 
             if (dimension <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(dimension), "The number of dimensions must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(dimension), $"The number of dimensions must be greater than zero, but was '{dimension}'.");
             }
 
             var n = distanceMatrix.RowCount;
 
             if (dimension > n)
             {
-                throw new ArgumentException("The number of dimensions must be less than or equal to the size of the distance matrix.");
+                throw new ArgumentOutOfRangeException(nameof(dimension), $"The number of dimensions must be less than or equal to the size of the distance matrix ('{n}'), but was '{dimension}'.");
             }
 
             using var utmp = new TemporalMatrix4<double>(n, n);

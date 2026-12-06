@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
@@ -9,7 +9,7 @@ using System.Text;
 namespace NumFlat
 {
     /// <summary>
-    /// Reperesents a matrix.
+    /// Represents a matrix.
     /// </summary>
     /// <typeparam name="T">
     /// The type of elements in the matrix.
@@ -24,7 +24,7 @@ namespace NumFlat
         private readonly Memory<T> memory;
 
         /// <summary>
-        /// Creates a new matrix.
+        /// Initializes a new instance of the <see cref="Mat{T}"/> struct.
         /// </summary>
         /// <param name="rowCount">
         /// The number of rows.
@@ -52,22 +52,22 @@ namespace NumFlat
         {
             if (rowCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(rowCount), "The row count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(rowCount), $"The row count must be greater than zero, but was '{rowCount}'.");
             }
 
             if (colCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(colCount), "The column count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(colCount), $"The column count must be greater than zero, but was '{colCount}'.");
             }
 
             if (stride < rowCount)
             {
-                throw new ArgumentOutOfRangeException(nameof(stride), "The stride must be greater than or equal to the row count.");
+                throw new ArgumentOutOfRangeException(nameof(stride), $"The stride must be greater than or equal to the row count ('{rowCount}'), but was '{stride}'.");
             }
 
             if (memory.Length != stride * (colCount - 1) + rowCount)
             {
-                throw new ArgumentException("'memory.Length' must match 'stride * (colCount - 1) + rowCount'.");
+                throw new ArgumentException($"The length of 'memory' must be 'stride * (colCount - 1) + rowCount = {stride * (colCount - 1) + rowCount}', but was '{memory.Length}'.", nameof(memory));
             }
 
             this.rowCount = rowCount;
@@ -77,7 +77,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Creates a zero matrix.
+        /// Initializes a new instance of the <see cref="Mat{T}"/> struct filled with zeros.
         /// </summary>
         /// <param name="rowCount">
         /// The number of rows.
@@ -164,22 +164,22 @@ namespace NumFlat
 
             if (startRow < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(startRow), "The start row must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(startRow), $"The start row must be greater than or equal to zero, but was '{startRow}'.");
             }
 
             if (startCol < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(startCol), "The start column must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(startCol), $"The start column must be greater than or equal to zero, but was '{startCol}'.");
             }
 
             if (rowCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(rowCount), "The row count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(rowCount), $"The row count must be greater than zero, but was '{rowCount}'.");
             }
 
             if (colCount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(colCount), "The column count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(colCount), $"The column count must be greater than zero, but was '{colCount}'.");
             }
 
             if (startRow + rowCount > this.rowCount)
@@ -315,7 +315,7 @@ namespace NumFlat
         /// Gets a submatrix from the matrix.
         /// </summary>
         /// <param name="rowRange">
-        /// The range of the rows;
+        /// The range of the rows.
         /// </param>
         /// <param name="colRange">
         /// The range of the columns.
@@ -338,7 +338,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Returns a value that indicates whether the matrix is empty.
+        /// Gets a value that indicates whether the matrix is empty.
         /// </summary>
         public readonly bool IsEmpty => rowCount == 0 || colCount == 0;
 

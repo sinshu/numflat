@@ -3,7 +3,7 @@
 namespace NumFlat.MultivariateAnalyses
 {
     /// <summary>
-    /// Specifies options for nonnegative matrix factorization fitting.
+    /// Specifies options for non-negative matrix factorization fitting.
     /// </summary>
     public sealed class NonnegativeMatrixFactorizationOptions
     {
@@ -11,7 +11,7 @@ namespace NumFlat.MultivariateAnalyses
         private double tolerance;
 
         /// <summary>
-        /// Initializes a new instance of <see cref="NonnegativeMatrixFactorizationOptions"/> with default parameters.
+        /// Initializes a new instance of the <see cref="NonnegativeMatrixFactorizationOptions"/> class with default parameters.
         /// </summary>
         public NonnegativeMatrixFactorizationOptions()
         {
@@ -30,7 +30,7 @@ namespace NumFlat.MultivariateAnalyses
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The maximum number of iterations must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The maximum number of iterations must be greater than zero, but was '{value}'.");
                 }
 
                 maxIterations = value;
@@ -48,7 +48,7 @@ namespace NumFlat.MultivariateAnalyses
             {
                 if (value <= 0)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(value), "The tolerance value must be greater than zero.");
+                    throw new ArgumentOutOfRangeException(nameof(value), $"The tolerance value must be greater than zero, but was '{value}'.");
                 }
 
                 tolerance = value;

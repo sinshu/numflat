@@ -25,7 +25,7 @@ namespace NumFlat
             {
                 if (x.Count != destination.Count)
                 {
-                    throw new ArgumentException("All source vectors must have the same length as the destination.");
+                    throw new ArgumentException("All source vectors must have the same length as the destination.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -53,7 +53,7 @@ namespace NumFlat
                 {
                     if (x.Count == 0)
                     {
-                        throw new ArgumentException("The sequence cannot contain empty vectors.");
+                        throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(xs));
                     }
 
                     destination = new Vec<double>(x.Count);
@@ -61,7 +61,7 @@ namespace NumFlat
 
                 if (x.Count != destination.Count)
                 {
-                    throw new ArgumentException("All vectors must have the same length.");
+                    throw new ArgumentException("All vectors must have the same length.", nameof(xs));
                 }
 
                 destination.AddInplace(x);
@@ -69,7 +69,7 @@ namespace NumFlat
 
             if (destination.Count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one vector.");
+                throw new ArgumentException("The sequence must contain at least one vector.", nameof(xs));
             }
 
             return destination;
@@ -114,7 +114,7 @@ namespace NumFlat
 
                         if (x.Count != destination.Count)
                         {
-                            throw new ArgumentException("All source vectors must have the same length as the destination.");
+                            throw new ArgumentException("All source vectors must have the same length as the destination.", nameof(xs));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -168,7 +168,7 @@ namespace NumFlat
                         {
                             if (x.Count == 0)
                             {
-                                throw new ArgumentException("The sequence cannot contain empty vectors.");
+                                throw new ArgumentException("The sequence cannot contain empty vectors.", nameof(xs));
                             }
 
                             destination = new Vec<double>(x.Count);
@@ -176,7 +176,7 @@ namespace NumFlat
 
                         if (x.Count != destination.Count)
                         {
-                            throw new ArgumentException("All vectors must have the same length.");
+                            throw new ArgumentException("All vectors must have the same length.", nameof(xs));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -191,7 +191,7 @@ namespace NumFlat
 
             if (destination.Count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one vector.");
+                throw new ArgumentException("The sequence must contain at least one vector.", nameof(xs));
             }
 
             return destination;

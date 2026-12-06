@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -14,7 +14,7 @@ namespace NumFlat
             {
                 if (x.Count == 0)
                 {
-                    throw new ArgumentException("The sequence cannot contain empty vectors.");
+                    throw new ArgumentException("The sequence cannot contain empty vectors.", name);
                 }
 
                 if (length == 0)
@@ -24,7 +24,7 @@ namespace NumFlat
 
                 if (x.Count != length)
                 {
-                    throw new ArgumentException("All vectors must have the same length.");
+                    throw new ArgumentException("All vectors must have the same length.", name);
                 }
 
                 yield return x;
@@ -37,12 +37,12 @@ namespace NumFlat
             {
                 if (x.Count == 0)
                 {
-                    throw new ArgumentException("The sequence cannot contain empty vectors.");
+                    throw new ArgumentException("The sequence cannot contain empty vectors.", name);
                 }
 
                 if (x.Count != length)
                 {
-                    throw new ArgumentException($"Each vector must have length '{length}', but a vector with length '{x.Count}' was found.");
+                    throw new ArgumentException($"Each vector must have length '{length}', but a vector with length '{x.Count}' was found.", name);
                 }
 
                 yield return x;

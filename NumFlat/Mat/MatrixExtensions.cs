@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using MatFlat;
 
@@ -297,11 +297,7 @@ namespace NumFlat
         public static Mat<float> Inverse(in this Mat<float> x)
         {
             ThrowHelper.ThrowIfEmpty(x, nameof(x));
-
-            if (x.RowCount != x.ColCount)
-            {
-                throw new ArgumentException("The matrix must be square.");
-            }
+            ThrowHelper.ThrowIfNonSquare(x, nameof(x));
 
             var result = new Mat<float>(x.RowCount, x.ColCount);
             Mat.Inverse(x, result);
@@ -327,11 +323,7 @@ namespace NumFlat
         public static Mat<double> Inverse(in this Mat<double> x)
         {
             ThrowHelper.ThrowIfEmpty(x, nameof(x));
-
-            if (x.RowCount != x.ColCount)
-            {
-                throw new ArgumentException("The matrix must be square.");
-            }
+            ThrowHelper.ThrowIfNonSquare(x, nameof(x));
 
             var result = new Mat<double>(x.RowCount, x.ColCount);
             Mat.Inverse(x, result);
@@ -357,11 +349,7 @@ namespace NumFlat
         public static Mat<Complex> Inverse(in this Mat<Complex> x)
         {
             ThrowHelper.ThrowIfEmpty(x, nameof(x));
-
-            if (x.RowCount != x.ColCount)
-            {
-                throw new ArgumentException("The matrix must be square.");
-            }
+            ThrowHelper.ThrowIfNonSquare(x, nameof(x));
 
             var result = new Mat<Complex>(x.RowCount, x.ColCount);
             Mat.Inverse(x, result);
@@ -374,6 +362,9 @@ namespace NumFlat
         /// <param name="a">
         /// The matrix to be inverted.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -399,6 +390,9 @@ namespace NumFlat
         /// <param name="tolerance">
         /// Singular values below this threshold will be replaced with zero.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -421,6 +415,9 @@ namespace NumFlat
         /// <param name="a">
         /// The matrix to be inverted.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -446,6 +443,9 @@ namespace NumFlat
         /// <param name="tolerance">
         /// Singular values below this threshold will be replaced with zero.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -468,6 +468,9 @@ namespace NumFlat
         /// <param name="a">
         /// The matrix to be inverted.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -493,6 +496,9 @@ namespace NumFlat
         /// <param name="tolerance">
         /// Singular values below this threshold will be replaced with zero.
         /// </param>
+        /// <returns>
+        /// The pseudo-inverse matrix.
+        /// </returns>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
         /// </exception>
@@ -541,9 +547,15 @@ namespace NumFlat
         /// <summary>
         /// Enumerates the diagonal elements of the matrix.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="mat"></param>
-        /// <returns></returns>
+        /// <typeparam name="T">
+        /// The type of elements in the matrix.
+        /// </typeparam>
+        /// <param name="mat">
+        /// The target matrix.
+        /// </param>
+        /// <returns>
+        /// A <see cref="Mat{T}.DiagonalElements"/> view that enumerates the diagonal elements of the matrix.
+        /// </returns>
         public static Mat<T>.DiagonalElements EnumerateDiagonalElements<T>(in this Mat<T> mat) where T : unmanaged, INumberBase<T>
         {
             return new Mat<T>.DiagonalElements(in mat);

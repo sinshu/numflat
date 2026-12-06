@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace NumFlat.AudioFeatures
 {
@@ -17,7 +17,7 @@ namespace NumFlat.AudioFeatures
         private readonly Vec<double> coefficients;
 
         /// <summary>
-        /// Initializes a new triangular filter.
+        /// Initializes a new instance of the <see cref="TriangularFilter"/> class.
         /// </summary>
         /// <param name="sampleRate">
         /// The sample rate of the source signal.
@@ -32,7 +32,7 @@ namespace NumFlat.AudioFeatures
         /// The center frequency of the filter.
         /// </param>
         /// <param name="upperFrequency">
-        /// The upper frequemcy of the filter.
+        /// The upper frequency of the filter.
         /// </param>
         public TriangularFilter(int sampleRate, int fftLength, double lowerFrequency, double centerFrequency, double upperFrequency)
         {
@@ -87,7 +87,7 @@ namespace NumFlat.AudioFeatures
 
             if (frequencyBinEndIndex > fftLength / 2 + 1)
             {
-                throw new ArgumentException("The upper frequency must not exceed the Nyquist frequency.");
+                throw new ArgumentException("The upper frequency must not exceed the Nyquist frequency.", nameof(upperFrequency));
             }
 
             var useLowerPart = centerW - lowerW > 0;
@@ -139,37 +139,37 @@ namespace NumFlat.AudioFeatures
         }
 
         /// <summary>
-        /// The sample rate of the source signal.
+        /// Gets the sample rate of the source signal.
         /// </summary>
         public int SampleRate => sampleRate;
 
         /// <summary>
-        /// The FFT length used for analysis.
+        /// Gets the FFT length used for analysis.
         /// </summary>
         public int FftLength => fftLength;
 
         /// <summary>
-        /// The lower frequency of the filter.
+        /// Gets the lower frequency of the filter.
         /// </summary>
         public double LowerFrequency => lowerFrequency;
 
         /// <summary>
-        /// The center frequency of the filter.
+        /// Gets the center frequency of the filter.
         /// </summary>
         public double CenterFrequency => centerFrequency;
 
         /// <summary>
-        /// The upper frequency of the filter.
+        /// Gets the upper frequency of the filter.
         /// </summary>
         public double UpperFrequency => upperFrequency;
 
         /// <summary>
-        /// The frequency bin index corresponding to the starting point (lower frequency) of the filter.
+        /// Gets the frequency bin index corresponding to the starting point (lower frequency) of the filter.
         /// </summary>
         public int FrequencyBinStartIndex => frequencyBinStartIndex;
 
         /// <summary>
-        /// The coefficients of the filter.
+        /// Gets the coefficients of the filter.
         /// </summary>
         public ref readonly Vec<double> Coefficients => ref coefficients;
     }

@@ -15,7 +15,7 @@ namespace NumFlat
         private int solutionVectorLength;
 
         /// <summary>
-        /// Decomposes the matrix.
+        /// Initializes a new instance of the <see cref="MatrixDecompositionBase{T}"/> class.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.

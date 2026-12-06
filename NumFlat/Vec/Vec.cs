@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -21,7 +21,7 @@ namespace NumFlat
         private readonly Memory<T> memory;
 
         /// <summary>
-        /// Creates a new vector.
+        /// Initializes a new instance of the <see cref="Vec{T}"/> struct.
         /// </summary>
         /// <param name="count">
         /// The number of elements in the vector.
@@ -46,17 +46,17 @@ namespace NumFlat
         {
             if (count <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(count), "The count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(count), $"The count must be greater than zero, but was '{count}'.");
             }
 
             if (stride <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(stride), "The stride must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(stride), $"The stride must be greater than zero, but was '{stride}'.");
             }
 
             if (memory.Length != stride * (count - 1) + 1)
             {
-                throw new ArgumentException("'memory.Length' must match 'stride * (count - 1) + 1'.");
+                throw new ArgumentException($"The length of 'memory' must be 'stride * (count - 1) + 1 = {stride * (count - 1) + 1}', but was '{memory.Length}'.", nameof(memory));
             }
 
             this.count = count;
@@ -65,7 +65,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Creates a zero vector.
+        /// Initializes a new instance of the <see cref="Vec{T}"/> struct filled with zeros.
         /// </summary>
         /// <param name="count">
         /// The number of elements in the vector.
@@ -78,7 +78,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Creates a vector from specified elements.
+        /// Initializes a new instance of the <see cref="Vec{T}"/> struct from specified elements.
         /// </summary>
         /// <param name="memory">
         /// The storage of the elements in the vector.
@@ -151,12 +151,12 @@ namespace NumFlat
 
             if (startIndex < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(startIndex), "The start index must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(startIndex), $"The start index must be greater than or equal to zero, but was '{startIndex}'.");
             }
 
             if (count <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(count), "The count must be positive.");
+                throw new ArgumentOutOfRangeException(nameof(count), $"The count must be greater than zero, but was '{count}'.");
             }
 
             if (startIndex + count > this.count)
@@ -226,7 +226,7 @@ namespace NumFlat
 
             if (destination.Length != this.count)
             {
-                throw new ArgumentException($"The destination length must be '{this.count}', but was '{destination.Length}'.");
+                throw new ArgumentException($"The destination length must be '{this.count}', but was '{destination.Length}'.", nameof(destination));
             }
 
             var st = this.memory.Span;
@@ -268,7 +268,7 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Gets or the element at the specified position in the vector.
+        /// Gets the element at the specified position in the vector.
         /// </summary>
         /// <param name="index">
         /// The index of the element.
@@ -317,12 +317,12 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Returns a value that indicates whether the vector is empty.
+        /// Gets a value that indicates whether the vector is empty.
         /// </summary>
         public readonly bool IsEmpty => count == 0;
 
         /// <summary>
-        /// The number of elements in the vector.
+        /// Gets the number of elements in the vector.
         /// </summary>
         public readonly int Count => count;
 
@@ -332,7 +332,7 @@ namespace NumFlat
         public readonly int Stride => stride;
 
         /// <summary>
-        /// Gets the storage of the matrix.
+        /// Gets the storage of the vector.
         /// </summary>
         public readonly Memory<T> Memory => memory;
     }

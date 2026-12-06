@@ -18,16 +18,16 @@ namespace NumFlat.SignalProcessing
         [ThreadStatic]
         private static Dictionary<int, RealFourierTransform>? rftCache;
 
-        private static void ThrowIfInvalidLength(int length)
+        private static void ThrowIfInvalidLength(int length, string paramName)
         {
             if (length < 1)
             {
-                throw new ArgumentException("The FFT length must be greater than or equal to one.");
+                throw new ArgumentOutOfRangeException(paramName, $"The FFT length must be greater than or equal to one, but was '{length}'.");
             }
 
             if ((length & (length - 1)) != 0)
             {
-                throw new ArgumentException($"The FFT length must be a power of two, but was '{length}'.");
+                throw new ArgumentException($"The FFT length must be a power of two, but was '{length}'.", paramName);
             }
         }
 
@@ -83,7 +83,7 @@ namespace NumFlat.SignalProcessing
             ThrowHelper.ThrowIfEmpty(source, nameof(source));
             ThrowHelper.ThrowIfEmpty(destination, nameof(destination));
             ThrowHelper.ThrowIfDifferentSize(source, destination);
-            ThrowIfInvalidLength(source.Count);
+            ThrowIfInvalidLength(source.Count, nameof(source));
 
             using var utmp = destination.EnsureContiguous(false);
             ref readonly var tmp = ref utmp.Item;
@@ -110,7 +110,7 @@ namespace NumFlat.SignalProcessing
             ThrowHelper.ThrowIfEmpty(source, nameof(source));
             ThrowHelper.ThrowIfEmpty(destination, nameof(destination));
             ThrowHelper.ThrowIfDifferentSize(source, destination);
-            ThrowIfInvalidLength(source.Count);
+            ThrowIfInvalidLength(source.Count, nameof(source));
 
             using var utmp = destination.EnsureContiguous(false);
             ref readonly var tmp = ref utmp.Item;
@@ -135,7 +135,7 @@ namespace NumFlat.SignalProcessing
         public static Vec<Complex> Fft(in this Vec<Complex> source)
         {
             ThrowHelper.ThrowIfEmpty(source, nameof(source));
-            ThrowIfInvalidLength(source.Count);
+            ThrowIfInvalidLength(source.Count, nameof(source));
 
             var dst = new Vec<Complex>(source.Count);
             source.CopyTo(dst);
@@ -161,7 +161,7 @@ namespace NumFlat.SignalProcessing
         public static Vec<Complex> Ifft(in this Vec<Complex> source)
         {
             ThrowHelper.ThrowIfEmpty(source, nameof(source));
-            ThrowIfInvalidLength(source.Count);
+            ThrowIfInvalidLength(source.Count, nameof(source));
 
             var dst = new Vec<Complex>(source.Count);
             source.CopyTo(dst);
@@ -184,7 +184,7 @@ namespace NumFlat.SignalProcessing
         public static void FftInplace(in this Vec<Complex> target)
         {
             ThrowHelper.ThrowIfEmpty(target, nameof(target));
-            ThrowIfInvalidLength(target.Count);
+            ThrowIfInvalidLength(target.Count, nameof(target));
 
             using var utmp = target.EnsureContiguous(true);
             ref readonly var tmp = ref utmp.Item;
@@ -205,7 +205,7 @@ namespace NumFlat.SignalProcessing
         public static void IfftInplace(in this Vec<Complex> target)
         {
             ThrowHelper.ThrowIfEmpty(target, nameof(target));
-            ThrowIfInvalidLength(target.Count);
+            ThrowIfInvalidLength(target.Count, nameof(target));
 
             using var utmp = target.EnsureContiguous(true);
             ref readonly var tmp = ref utmp.Item;

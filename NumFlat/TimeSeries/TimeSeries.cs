@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -42,6 +42,12 @@ namespace NumFlat.TimeSeries
         /// <summary>
         /// Computes the sDTW cost matrix from the given query and long sequence.
         /// </summary>
+        /// <typeparam name="T">
+        /// The type of elements in the query sequence.
+        /// </typeparam>
+        /// <typeparam name="U">
+        /// The type of elements in the long sequence.
+        /// </typeparam>
         /// <param name="query">
         /// The query sequence.
         /// </param>

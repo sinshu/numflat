@@ -58,7 +58,7 @@ namespace NumFlat
                 /// Advances the enumerator.
                 /// </summary>
                 /// <returns>
-                /// True if the enumerator has the next value.
+                /// <see langword="true"/> if the enumerator has the next value; otherwise, <see langword="false"/>.
                 /// </returns>
                 public bool MoveNext()
                 {

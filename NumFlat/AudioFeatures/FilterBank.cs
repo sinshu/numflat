@@ -17,7 +17,7 @@ namespace NumFlat.AudioFeatures
         private TriangularFilter[] filters;
 
         /// <summary>
-        /// Initializes a filter bank feature extractor.
+        /// Initializes a new instance of the <see cref="FilterBank"/> class.
         /// </summary>
         /// <param name="sampleRate">
         /// The sample rate of the source signal.

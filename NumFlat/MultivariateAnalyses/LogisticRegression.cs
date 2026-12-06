@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace NumFlat.MultivariateAnalyses
 {
     /// <summary>
-    /// Performs logistic regression.
+    /// Provides logistic regression.
     /// </summary>
     public sealed class LogisticRegression : IVectorToScalarTransform<double>, IProbabilisticClassifier<double>
     {
@@ -13,7 +13,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly double intercept;
 
         /// <summary>
-        /// Performs logistic regression.
+        /// Initializes a new instance of the <see cref="LogisticRegression"/> class by performing logistic regression.
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -165,7 +165,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates logistic regression from fitted parameters.
+        /// Initializes a new instance of the <see cref="LogisticRegression"/> class from fitted parameters.
         /// </summary>
         /// <param name="coefficients">
         /// The coefficients.

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 
 namespace NumFlat
@@ -408,12 +408,12 @@ namespace NumFlat
 
             if (destination.RowCount != x.ColCount)
             {
-                throw new ArgumentException($"The destination matrix must have '{x.ColCount}' rows, but it had '{destination.RowCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{x.ColCount}' rows, but it had '{destination.RowCount}'.", nameof(destination));
             }
 
             if (destination.ColCount != x.RowCount)
             {
-                throw new ArgumentException($"The destination matrix must have '{x.RowCount}' columns, but it had '{destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have '{x.RowCount}' columns, but it had '{destination.ColCount}'.", nameof(destination));
             }
 
             var sx = x.Memory.Span;
@@ -441,7 +441,9 @@ namespace NumFlat
         /// <param name="x">
         /// The target matrix.
         /// </param>
-        /// <returns></returns>
+        /// <returns>
+        /// The trace of the matrix.
+        /// </returns>
         public static T Trace<T>(in this Mat<T> x) where T : unmanaged, INumberBase<T>
         {
             ThrowHelper.ThrowIfEmpty(x, nameof(x));
@@ -484,7 +486,7 @@ namespace NumFlat
 
             if (source.RowCount != destination.RowCount || source.ColCount != destination.ColCount)
             {
-                throw new ArgumentException("The matrices must have the same dimensions.");
+                throw new ArgumentException($"The matrices must have the same dimensions, but their dimensions were '{source.RowCount} x {source.ColCount}' and '{destination.RowCount} x {destination.ColCount}'.");
             }
 
             var ss = source.Memory.Span;

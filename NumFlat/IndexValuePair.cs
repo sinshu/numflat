@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +9,9 @@ namespace NumFlat
     /// <summary>
     /// Represents a pair of index and value.
     /// </summary>
+    /// <typeparam name="T">
+    /// The type of the value.
+    /// </typeparam>
     public struct IndexValuePair<T>
     {
         private int index;
@@ -20,21 +23,19 @@ namespace NumFlat
             this.value = value;
         }
 
-        /// <summary>
         /// <inheritdoc/>
-        /// </summary>
         public override string ToString()
         {
             return "(" + index + ", " + value + ")";
         }
 
         /// <summary>
-        /// The index.
+        /// Gets the index.
         /// </summary>
         public int Index => index;
 
         /// <summary>
-        /// The value.
+        /// Gets the value.
         /// </summary>
         public T Value => value;
     }

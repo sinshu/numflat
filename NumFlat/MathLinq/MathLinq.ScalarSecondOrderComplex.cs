@@ -51,7 +51,7 @@ namespace NumFlat
 
             if (count == 0)
             {
-                throw new ArgumentException("The sequence must contain at least one value.");
+                throw new ArgumentException("The sequence must contain at least one value.", nameof(xs));
             }
 
             return sum / count;
@@ -75,7 +75,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Average();

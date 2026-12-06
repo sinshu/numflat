@@ -20,7 +20,7 @@ namespace NumFlat
         /// The destination of the matrix-and-vector multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -79,10 +79,10 @@ namespace NumFlat
         /// The destination of the matrix multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <param name="transposeY">
-        /// If true, the matrix Y is treated as transposed.
+        /// If <see langword="true"/>, the matrix Y is treated as transposed.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -119,7 +119,7 @@ namespace NumFlat
         /// The destination of the matrix-and-vector multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -178,10 +178,10 @@ namespace NumFlat
         /// The destination of the matrix multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <param name="transposeY">
-        /// If true, the matrix Y is treated as transposed.
+        /// If <see langword="true"/>, the matrix Y is treated as transposed.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -218,10 +218,10 @@ namespace NumFlat
         /// The destination of the matrix-and-vector multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <param name="conjugateX">
-        /// If true, the matrix X is treated as conjugated.
+        /// If <see langword="true"/>, the matrix X is treated as conjugated.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.
@@ -287,16 +287,16 @@ namespace NumFlat
         /// The destination of the matrix multiplication.
         /// </param>
         /// <param name="transposeX">
-        /// If true, the matrix X is treated as transposed.
+        /// If <see langword="true"/>, the matrix X is treated as transposed.
         /// </param>
         /// <param name="conjugateX">
-        /// If true, the matrix X is treated as conjugated.
+        /// If <see langword="true"/>, the matrix X is treated as conjugated.
         /// </param>
         /// <param name="transposeY">
-        /// If true, the matrix Y is treated as transposed.
+        /// If <see langword="true"/>, the matrix Y is treated as transposed.
         /// </param>
         /// <param name="conjugateY">
-        /// If true, the matrix Y is treated as conjugated.
+        /// If <see langword="true"/>, the matrix Y is treated as conjugated.
         /// </param>
         /// <remarks>
         /// This method does not allocate managed heap memory.

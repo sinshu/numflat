@@ -46,12 +46,12 @@ namespace NumFlat
 
                         if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                         {
-                            throw new ArgumentException("All source matrices must have the same dimensions as the destination.");
+                            throw new ArgumentException("All source matrices must have the same dimensions as the destination.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -114,7 +114,7 @@ namespace NumFlat
                         {
                             if (x.RowCount == 0 || x.ColCount == 0)
                             {
-                                throw new ArgumentException("The sequence cannot contain empty matrices.");
+                                throw new ArgumentException("The sequence cannot contain empty matrices.", nameof(xs));
                             }
 
                             destination = new Mat<double>(x.RowCount, x.ColCount);
@@ -122,12 +122,12 @@ namespace NumFlat
 
                         if (x.RowCount != destination.RowCount || x.ColCount != destination.ColCount)
                         {
-                            throw new ArgumentException("All matrices must have the same dimensions.");
+                            throw new ArgumentException("All matrices must have the same dimensions.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedSum(x, w, destination);
@@ -178,12 +178,12 @@ namespace NumFlat
 
             if (destination.RowCount != mean.RowCount || destination.ColCount != mean.ColCount)
             {
-                throw new ArgumentException($"The destination matrix must have dimensions '{mean.RowCount} x {mean.ColCount}', but it had '{destination.RowCount} x {destination.ColCount}'.");
+                throw new ArgumentException($"The destination matrix must have dimensions '{mean.RowCount} x {mean.ColCount}', but it had '{destination.RowCount} x {destination.ColCount}'.", nameof(destination));
             }
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             destination.Clear();
@@ -209,12 +209,12 @@ namespace NumFlat
 
                         if (x.RowCount != mean.RowCount || x.ColCount != mean.ColCount)
                         {
-                            throw new ArgumentException("All source matrices must have the same dimensions as the mean matrix.");
+                            throw new ArgumentException("All source matrices must have the same dimensions as the mean matrix.", nameof(xs));
                         }
 
                         if (w < 0)
                         {
-                            throw new ArgumentException("The weights cannot contain negative values.");
+                            throw new ArgumentException("The weights cannot contain negative values.", nameof(weights));
                         }
 
                         AccumulateWeightedVariance(x, w, mean, destination);
@@ -259,7 +259,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var mean = xs.Mean(weights);
@@ -290,7 +290,7 @@ namespace NumFlat
 
             if (ddof < 0)
             {
-                throw new ArgumentException("The delta degrees of freedom must be non-negative.");
+                throw new ArgumentOutOfRangeException(nameof(ddof), $"The delta degrees of freedom must be greater than or equal to zero, but was '{ddof}'.");
             }
 
             var (mean, tmp) = xs.MeanAndVariance(weights, ddof);

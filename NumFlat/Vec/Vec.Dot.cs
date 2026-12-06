@@ -66,7 +66,7 @@ namespace NumFlat
         /// The vector y.
         /// </param>
         /// <param name="conjugateX">
-        /// If true, the vector x is treated as conjugated.
+        /// If <see langword="true"/>, the vector x is treated as conjugated.
         /// </param>
         /// <returns>
         /// The dot product.

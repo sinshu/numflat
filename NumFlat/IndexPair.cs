@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace NumFlat
 {
@@ -16,21 +16,19 @@ namespace NumFlat
             this.second = second;
         }
 
-        /// <summary>
         /// <inheritdoc/>
-        /// </summary>
         public override string ToString()
         {
             return "(" + first + ", " + second + ")";
         }
 
         /// <summary>
-        /// The first index.
+        /// Gets the first index.
         /// </summary>
         public int First => first;
 
         /// <summary>
-        /// The second index.
+        /// Gets the second index.
         /// </summary>
         public int Second => second;
     }

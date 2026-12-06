@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
@@ -25,13 +25,13 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// Conjugates the squared magnitude of the complex number.
+        /// Computes the squared magnitude of the complex number.
         /// </summary>
         /// <param name="value">
         /// The target complex number.
         /// </param>
         /// <returns>
-        /// The the squared magnitude.
+        /// The squared magnitude.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double MagnitudeSquared(this Complex value)

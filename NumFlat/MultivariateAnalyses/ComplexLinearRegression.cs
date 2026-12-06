@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -6,7 +6,7 @@ using System.Numerics;
 namespace NumFlat.MultivariateAnalyses
 {
     /// <summary>
-    /// Performs complex linear regression.
+    /// Provides complex linear regression.
     /// </summary>
     public sealed class ComplexLinearRegression : IVectorToScalarTransform<Complex>
     {
@@ -14,7 +14,7 @@ namespace NumFlat.MultivariateAnalyses
         private readonly Complex intercept;
 
         /// <summary>
-        /// Performs linear regression.
+        /// Initializes a new instance of the <see cref="ComplexLinearRegression"/> class by performing complex linear regression.
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -115,7 +115,7 @@ namespace NumFlat.MultivariateAnalyses
         }
 
         /// <summary>
-        /// Creates complex linear regression from fitted parameters.
+        /// Initializes a new instance of the <see cref="ComplexLinearRegression"/> class from fitted parameters.
         /// </summary>
         /// <param name="coefficients">
         /// The coefficients.

@@ -14,7 +14,7 @@ namespace NumFlat
         private readonly Mat<Complex> vt;
 
         /// <summary>
-        /// Decomposes the matrix using SVD.
+        /// Initializes a new instance of the <see cref="SingularValueDecompositionComplex"/> class by decomposing the specified matrix using SVD.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.
@@ -55,7 +55,7 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException("'s.Count' must match 'min(a.RowCount, a.ColCount)'.");
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -84,7 +84,7 @@ namespace NumFlat
         /// The destination of the matrix U.
         /// </param>
         /// <param name="vt">
-        /// The destination of the matrix V^T.
+        /// The destination of the matrix V^H (conjugate transpose of V).
         /// </param>
         /// <exception cref="MatrixFactorizationException">
         /// Failed to compute the SVD.
@@ -98,17 +98,17 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException("'s.Count' must match 'min(a.RowCount, a.ColCount)'.");
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             if (u.RowCount != a.RowCount || u.ColCount != a.RowCount)
             {
-                throw new ArgumentException("'u.RowCount' and 'u.ColCount' must match 'a.RowCount'.");
+                throw new ArgumentException($"The dimensions of 'u' must be '{a.RowCount} x {a.RowCount}', but were '{u.RowCount} x {u.ColCount}'.", nameof(u));
             }
 
             if (vt.RowCount != a.ColCount || vt.ColCount != a.ColCount)
             {
-                throw new ArgumentException("'vt.RowCount' and 'vt.ColCount' must match 'a.ColCount'.");
+                throw new ArgumentException($"The dimensions of 'vt' must be '{a.ColCount} x {a.ColCount}', but were '{vt.RowCount} x {vt.ColCount}'.", nameof(vt));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -149,12 +149,12 @@ namespace NumFlat
 
             if (s.Count != Math.Min(a.RowCount, a.ColCount))
             {
-                throw new ArgumentException("'s.Count' must match 'min(a.RowCount, a.ColCount)'.");
+                throw new ArgumentException($"The length of 's' must be 'min(a.RowCount, a.ColCount) = {Math.Min(a.RowCount, a.ColCount)}', but was '{s.Count}'.", nameof(s));
             }
 
             if (u.RowCount != a.RowCount || u.ColCount != a.RowCount)
             {
-                throw new ArgumentException("'u.RowCount' and 'u.ColCount' must match 'a.RowCount'.");
+                throw new ArgumentException($"The dimensions of 'u' must be '{a.RowCount} x {a.RowCount}', but were '{u.RowCount} x {u.ColCount}'.", nameof(u));
             }
 
             using var utmp = TemporalMatrix.CopyFrom(a);
@@ -253,6 +253,9 @@ namespace NumFlat
         /// <param name="tolerance">
         /// Singular values below this threshold will be treated as zero.
         /// </param>
+        /// <returns>
+        /// The rank of the matrix.
+        /// </returns>
         public int Rank(double tolerance)
         {
             // If tolerance is NaN, set the tolerance by the Math.NET's method.
@@ -276,6 +279,9 @@ namespace NumFlat
         /// <summary>
         /// Gets the rank of the matrix.
         /// </summary>
+        /// <returns>
+        /// The rank of the matrix.
+        /// </returns>
         public int Rank()
         {
             // Set NaN to tolerance to set the tolerance automatically.
@@ -283,17 +289,17 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The diagonal elements of the matrix S.
+        /// Gets the diagonal elements of the matrix S.
         /// </summary>
         public ref readonly Vec<double> S => ref s;
 
         /// <summary>
-        /// The matrix U.
+        /// Gets the matrix U.
         /// </summary>
         public ref readonly Mat<Complex> U => ref u;
 
         /// <summary>
-        /// The matrix V^T.
+        /// Gets the matrix V^H (conjugate transpose of V).
         /// </summary>
         public ref readonly Mat<Complex> VT => ref vt;
     }

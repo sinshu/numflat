@@ -16,7 +16,7 @@ namespace NumFlat.Distributions
         private readonly double logNormalizationTerm;
 
         /// <summary>
-        /// Initializes a new diagonal Gaussian distribution from a mean vector and diagonal elements of a covariance matrix.
+        /// Initializes a new instance of the <see cref="DiagonalGaussian"/> class from a mean vector and diagonal elements of a covariance matrix.
         /// </summary>
         /// <param name="mean">
         /// The mean vector.
@@ -43,7 +43,7 @@ namespace NumFlat.Distributions
         }
 
         /// <summary>
-        /// Computes the maximum likelihood diagonal Gaussian distribution from the source vectors.
+        /// Initializes a new instance of the <see cref="DiagonalGaussian"/> class by computing the maximum likelihood diagonal Gaussian distribution from the source vectors.
         /// </summary>
         /// <param name="xs">
         /// The source vectors.
@@ -85,7 +85,7 @@ namespace NumFlat.Distributions
         }
 
         /// <summary>
-        /// Computes the maximum likelihood diagonal Gaussian distribution from the source vectors.
+        /// Initializes a new instance of the <see cref="DiagonalGaussian"/> class by computing the maximum likelihood diagonal Gaussian distribution from the source vectors.
         /// </summary>
         /// <param name="xs">
         /// The source vectors.

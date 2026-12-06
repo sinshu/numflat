@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NumFlat.Distributions;
@@ -18,7 +18,7 @@ namespace NumFlat.TimeSeries
         private Mat<double> logTransitionMatrix;
 
         /// <summary>
-        /// Initializes a new hidden Markov model with precomputed parameters.
+        /// Initializes a new instance of the <see cref="HiddenMarkovModel"/> class with pre-computed parameters.
         /// </summary>
         /// <param name="initialProbabilities">
         /// The initial state probabilities.
@@ -57,12 +57,12 @@ namespace NumFlat.TimeSeries
 
             if (emissions.Any(d => d == null))
             {
-                throw new ArgumentException("All the distributions must be non-null.", nameof(emissions));
+                throw new ArgumentException("All distributions must be non-null.", nameof(emissions));
             }
 
             if (initialProbabilities.Any(x => x < 0))
             {
-                throw new ArgumentException("All the values must be non-negative.", nameof(initialProbabilities));
+                throw new ArgumentException("All values must be non-negative.", nameof(initialProbabilities));
             }
 
             // When there are many elements, it is difficult to reliably determine whether the sum matches a specific value.
@@ -76,7 +76,7 @@ namespace NumFlat.TimeSeries
 
             if (transitionMatrix.SelectMany(row => row).Any(x => x < 0))
             {
-                throw new ArgumentException("All the values must be non-negative.", nameof(transitionMatrix));
+                throw new ArgumentException("All values must be non-negative.", nameof(transitionMatrix));
             }
 
             // Same as above.

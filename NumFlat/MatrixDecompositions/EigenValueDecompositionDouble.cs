@@ -12,7 +12,7 @@ namespace NumFlat
         private readonly Mat<double> v;
 
         /// <summary>
-        /// Decomposes the matrix using EVD.
+        /// Initializes a new instance of the <see cref="EigenValueDecompositionDouble"/> class by decomposing the specified matrix using EVD.
         /// </summary>
         /// <param name="a">
         /// The matrix to be decomposed.
@@ -21,7 +21,7 @@ namespace NumFlat
         /// Failed to compute the EVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -54,7 +54,7 @@ namespace NumFlat
         /// Failed to compute the EVD.
         /// </exception>
         /// <remarks>
-        /// The matrix to be decomposed must be symmetric positive definite.
+        /// The matrix to be decomposed must be symmetric.
         /// Note that this implementation does not verify whether the input matrix is symmetric.
         /// Specifically, only the upper triangular part of the input matrix is used, and the rest is ignored.
         /// </remarks>
@@ -67,12 +67,12 @@ namespace NumFlat
 
             if (d.Count != a.RowCount)
             {
-                throw new ArgumentException("'d.Count' must match 'a.RowCount'.");
+                throw new ArgumentException($"The length of 'd' must be '{a.RowCount}', but was '{d.Count}'.", nameof(d));
             }
 
             if (v.RowCount != a.RowCount || v.ColCount != a.ColCount)
             {
-                throw new ArgumentException("The order of 'v' must match 'a'.");
+                throw new ArgumentException($"The dimensions of 'v' must be '{a.RowCount} x {a.ColCount}', but were '{v.RowCount} x {v.ColCount}'.", nameof(v));
             }
 
             using var ucd = d.EnsureContiguous(false);
@@ -140,6 +140,9 @@ namespace NumFlat
         /// <param name="tolerance">
         /// Eigenvalues below this threshold will be treated as zero.
         /// </param>
+        /// <returns>
+        /// The rank of the matrix.
+        /// </returns>
         public int Rank(double tolerance)
         {
             // If tolerance is NaN, set the tolerance by the Math.NET's method.
@@ -163,6 +166,9 @@ namespace NumFlat
         /// <summary>
         /// Gets the rank of the matrix.
         /// </summary>
+        /// <returns>
+        /// The rank of the matrix.
+        /// </returns>
         public int Rank()
         {
             // Set NaN to tolerance to set the tolerance automatically.
@@ -170,12 +176,12 @@ namespace NumFlat
         }
 
         /// <summary>
-        /// The diagonal elements of the matrix D.
+        /// Gets the diagonal elements of the matrix D.
         /// </summary>
         public ref readonly Vec<double> D => ref d;
 
         /// <summary>
-        /// The matrix V.
+        /// Gets the matrix V.
         /// </summary>
         public ref readonly Mat<double> V => ref v;
     }
